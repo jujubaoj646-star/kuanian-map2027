@@ -1328,6 +1328,12 @@ html[data-theme="light"] .cc-seal{box-shadow:0 8px 18px -8px rgba(180,50,40,.55)
 
 /* v18 修正：桌面端不显示手机抽屉关闭键 */
 .sheet-close{display:none}
+
+/* ===== v19 2D / 3D 视角按钮 ===== */
+.btn-3d span{font-family:var(--font-num);font-size:12px;font-weight:700;letter-spacing:.01em;line-height:1}
+.btn-3d.is-3d-on{background:var(--grad-fire)!important;color:#2a0b18!important;border-color:transparent!important;box-shadow:0 6px 18px -6px rgba(255,110,90,.65)!important}
+.btn-3d.is-3d-on span{color:#2a0b18}
+#map-stage.view-3d{background:radial-gradient(120% 80% at 50% 20%,rgba(255,180,90,.08),transparent 60%)}
 </style>
 </head>
 <body>
@@ -1368,6 +1374,7 @@ html[data-theme="light"] .cc-seal{box-shadow:0 8px 18px -8px rgba(180,50,40,.55)
           <button id="zoom-out" class="map-btn" type="button" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
           <button id="btn-home" class="map-btn" type="button" title="回到全国" aria-label="回到全国"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/></svg></button>
           <button id="btn-locate" class="map-btn" type="button" title="定位到我" aria-label="定位到我"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></button>
+          <button id="btn-3d" class="map-btn btn-3d" type="button" aria-label="切换 2D 与 3D 视角" aria-pressed="false" title="切换到 3D 立体视角"><span>3D</span></button>
         </div>
       </div>
       <div id="map-note" class="map-note"><span id="map-note-text"></span><button id="map-note-close" class="map-note-close" type="button" aria-label="关闭说明">×</button></div>
@@ -2563,6 +2570,28 @@ function hitShareMarker(sx,sy){
   return null;
 }
 
+/* ===== v19 苹果地图式 2D / 3D 视角（仿射斜视，可逆坐标） ===== */
+var view3D = false, VIEW3D_KEY = 'nymap_view3d_v1';
+try{ view3D = localStorage.getItem(VIEW3D_KEY) === '1'; }catch(e){}
+var V3_CY = 0.52, V3_SX = -0.10, V3_SY = 0.84;
+function clientToCanvas(clientX, clientY){
+  var r = canvas.getBoundingClientRect();
+  var sx = clientX - r.left, sy = clientY - r.top;
+  if(!view3D) return [sx, sy];
+  var cx = W / 2, cy = H * V3_CY;
+  var ly = cy + (sy - cy) / V3_SY;
+  var lx = cx + (sx - cx) - V3_SX * (ly - cy);
+  return [lx, ly];
+}
+function toggleView3D(force){
+  view3D = (typeof force === 'boolean') ? force : !view3D;
+  try{ localStorage.setItem(VIEW3D_KEY, view3D ? '1' : '0'); }catch(e){}
+  var stage = $('map-stage'); if(stage) stage.classList.toggle('view-3d', view3D);
+  var b = $('btn-3d'); if(b){ b.classList.toggle('is-3d-on', view3D); b.setAttribute('aria-pressed', view3D ? 'true' : 'false'); b.title = view3D ? '切回 2D 平面视角' : '切换到 3D 立体视角'; }
+  if(typeof draw === 'function'){ try{ draw(performance.now()); }catch(e){} }
+  return view3D;
+}
+
 function drawMap(ts){
   drawBg(ts);
   var T = TP();
@@ -2571,6 +2600,10 @@ function drawMap(ts){
   var clipIns = mapSafeInsets(20);
   var clipTop = clipIns.top - 8, clipBottom = H - 6;
   ctx.save();
+  if(view3D){
+    var vcx = W / 2, vcy = H * V3_CY;
+    ctx.translate(vcx, vcy); ctx.transform(1, 0, V3_SX, V3_SY, 0, 0); ctx.translate(-vcx, -vcy);
+  }
   ctx.beginPath();
   ctx.rect(clipIns.left, clipTop, Math.max(10, W - clipIns.left - clipIns.right), Math.max(10, clipBottom - clipTop));
   ctx.clip();
@@ -4244,6 +4277,9 @@ function initV17(){
 }
 
 function initV16(){
+  var b3 = $('btn-3d');
+  if(b3){ b3.addEventListener('click', function(){ var on = toggleView3D(); toast(on ? '3D 立体视角已开启' : '已切回 2D 平面视角'); }); }
+  toggleView3D(view3D);
   if(!ambientLanterns.length) initAmbientLanterns();
   renderCultureCard();
   updateLanternCount();
@@ -5039,7 +5075,8 @@ function bindEvents(){
     var r = canvas.getBoundingClientRect();
     var wf = Math.exp(-e.deltaY * 0.0011);
     wf = Math.max(0.82, Math.min(1.22, wf));
-    zoomAt(e.clientX - r.left, e.clientY - r.top, wf);
+    var zp = clientToCanvas(e.clientX, e.clientY);
+    zoomAt(zp[0], zp[1], wf);
   }, {passive: false});
 
   // 指针：拖拽 / 点选 / 双指缩放
@@ -5080,8 +5117,8 @@ function bindEvents(){
       }
       return;
     }
-    var r = canvas.getBoundingClientRect();
-    var mx = e.clientX - r.left, my = e.clientY - r.top;
+    var mp = clientToCanvas(e.clientX, e.clientY);
+    var mx = mp[0], my = mp[1];
     var messageShare = hitShareMarker(mx, my);
     if(messageShare){
       state.hoverPin = null; state.hover = null;
@@ -5108,8 +5145,8 @@ function bindEvents(){
     if(Object.keys(pointers).length < 2) pinch = null;
     if(!had){ return; }
     if(drag && drag.moved <= PAN_START + 1 && e.type === 'pointerup'){
-      var r = canvas.getBoundingClientRect();
-      var sx = e.clientX - r.left, sy = e.clientY - r.top;
+      var up = clientToCanvas(e.clientX, e.clientY);
+      var sx = up[0], sy = up[1];
       if(sx >= 0 && sy >= 0 && sx <= W && sy <= H){
         var messageShare = hitShareMarker(sx, sy);
         if(messageShare){ jumpToShare(messageShare); }
