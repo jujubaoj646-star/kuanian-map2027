@@ -1,0 +1,1 @@
+window.__DIV_STATS__={"provinces":31,"cities":342,"areas":2978,"streets":41352,"villages":620573,"built":"2026-12-19 20:48"};
