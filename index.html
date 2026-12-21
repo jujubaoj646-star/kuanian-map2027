@@ -1334,6 +1334,68 @@ html[data-theme="light"] .cc-seal{box-shadow:0 8px 18px -8px rgba(180,50,40,.55)
 .btn-3d.is-3d-on{background:var(--grad-fire)!important;color:#2a0b18!important;border-color:transparent!important;box-shadow:0 6px 18px -6px rgba(255,110,90,.65)!important}
 .btn-3d.is-3d-on span{color:#2a0b18}
 #map-stage.view-3d{background:radial-gradient(120% 80% at 50% 20%,rgba(255,180,90,.08),transparent 60%)}
+
+
+/* ===== v20 集章册 + 足迹 + 海报 ===== */
+.stamp-chip{
+  display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:16px;text-align:left;
+  background:linear-gradient(135deg,rgba(255,196,110,.10),rgba(200,50,50,.08));border:1px solid rgba(255,200,130,.24);
+  transition:all .2s;
+}
+.stamp-chip:hover{background:linear-gradient(135deg,rgba(255,196,110,.18),rgba(200,50,50,.14));border-color:rgba(255,200,130,.45);transform:translateY(-1px)}
+.stamp-chip .sc-seal{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-family:var(--font-dis);font-weight:700;font-size:16px;color:#fff3e2;background:linear-gradient(150deg,#d8402f,#b3221f);border:1.5px solid rgba(255,220,180,.6)}
+.stamp-chip .sc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.stamp-chip b{font-size:13px;font-weight:700;letter-spacing:.02em;color:#ffe3b8}
+.stamp-chip i{font-style:normal;font-size:10px;letter-spacing:.1em;color:rgba(255,220,170,.6)}
+.stamp-chip .sc-arrow{font-size:18px;color:rgba(255,214,150,.7);line-height:1}
+html[data-theme="light"] .stamp-chip{background:linear-gradient(135deg,rgba(255,170,90,.16),rgba(210,60,60,.08));border-color:rgba(230,130,80,.3)}
+html[data-theme="light"] .stamp-chip b{color:#7a2218}
+html[data-theme="light"] .stamp-chip i{color:rgba(150,70,50,.7)}
+html[data-theme="light"] .stamp-chip .sc-arrow{color:#b24a30}
+.stamp-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 10px}
+.sm-cell{padding:10px 6px;border-radius:14px;text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.sm-cell b{display:block;font-family:var(--font-num);font-size:21px;font-weight:700;color:#ffd9a0;line-height:1.2;white-space:nowrap}
+.sm-cell b small{font-size:11px;color:rgba(255,220,170,.55)}
+.sm-cell span{display:block;font-size:10.5px;color:rgba(200,208,236,.7);margin-top:3px;letter-spacing:.02em}
+.sm-note{grid-column:1/-1;margin:4px 0 0;font-size:11.5px;color:rgba(200,208,236,.68);text-align:center;letter-spacing:.02em}
+.sm-note strong{color:#ffd9a0;font-weight:600}
+.stamp-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-height:min(43dvh,330px);overflow-y:auto;padding:4px 2px 6px}
+.stamp-tile{padding:9px 4px 7px;border-radius:12px;text-align:center;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);opacity:.5;transition:all .2s}
+.stamp-tile.is-on{opacity:1;background:linear-gradient(160deg,rgba(255,190,110,.13),rgba(200,50,50,.1));border-color:rgba(255,190,110,.3);box-shadow:0 6px 16px -10px rgba(255,130,90,.55)}
+.st-seal{width:34px;height:34px;margin:0 auto 4px;border-radius:8px;display:grid;place-items:center;font-family:var(--font-dis);font-weight:700;font-size:14px;line-height:1;letter-spacing:0;writing-mode:horizontal-tb;color:rgba(255,220,190,.35);background:rgba(255,255,255,.06);border:1px solid rgba(255,220,190,.16)}
+.stamp-tile.is-on .st-seal{color:#fff3e2;background:linear-gradient(150deg,#d8402f,#b3221f);border:1.5px solid rgba(255,220,180,.65);box-shadow:0 4px 10px -5px rgba(200,50,40,.6)}
+.st-name{font-size:10.5px;color:rgba(230,234,255,.86);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-meta{font-size:9px;color:rgba(200,208,236,.55);margin-top:2px;white-space:nowrap}
+.stamp-tile.is-on .st-meta{color:#ffcf9a}
+.poster-wrap{margin-top:14px;text-align:center}
+.poster-wrap img{display:block;width:min(270px,72vw);border-radius:16px;box-shadow:0 20px 50px -18px rgba(0,0,0,.7);margin:0 auto 10px;border:1px solid rgba(255,210,150,.25)}
+.poster-wrap .btn{display:inline-flex;min-height:44px;padding:0 26px;text-decoration:none}
+.stamp-actions .btn{min-height:46px}
+html[data-theme="light"] .stamp-summary .sm-cell{background:rgba(255,255,255,.6);border-color:rgba(60,75,150,.1)}
+html[data-theme="light"] .sm-cell b{color:#b03a26}
+html[data-theme="light"] .sm-cell span,html[data-theme="light"] .sm-note{color:rgba(45,58,110,.7)}
+html[data-theme="light"] .sm-note strong{color:#b03a26}
+html[data-theme="light"] .stamp-tile{background:rgba(60,75,150,.05);border-color:rgba(60,75,150,.08)}
+html[data-theme="light"] .stamp-tile.is-on{background:linear-gradient(160deg,rgba(255,170,90,.18),rgba(210,60,60,.1));border-color:rgba(220,120,80,.32)}
+html[data-theme="light"] .st-name{color:#232a58}
+html[data-theme="light"] .st-meta{color:rgba(45,58,110,.55)}
+html[data-theme="light"] .stamp-tile.is-on .st-meta{color:#a83a26}
+@media (max-width:900px){
+  .stamp-chip{padding:8px 10px;border-radius:14px;min-height:44px}
+  .stamp-chip .sc-seal{width:26px;height:26px;font-size:14px}
+  .stamp-chip b{font-size:12.5px}
+  .stamp-chip i{font-size:9.5px}
+  .stamp-summary{grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+  .sm-cell{padding:8px 2px;border-radius:12px}
+  .sm-cell b{font-size:17px}
+  .sm-cell span{font-size:9.5px}
+  .sm-note{font-size:10.5px}
+  .stamp-grid{grid-template-columns:repeat(5,1fr);gap:6px;max-height:36dvh}
+  .st-seal{width:30px;height:30px;font-size:12.5px}
+  .st-name{font-size:10px}
+  .stamp-actions{gap:8px}
+  .stamp-actions .btn{min-height:46px;font-size:13.5px}
+}
 </style>
 </head>
 <body>
@@ -1400,6 +1462,7 @@ html[data-theme="light"] .cc-seal{box-shadow:0 8px 18px -8px rgba(180,50,40,.55)
         <span id="lit-pill" class="lit-pill" hidden></span>
       </section>
       <div id="culture-card" class="culture-card" aria-label="家乡文化名片"></div>
+      <button id="btn-stamps" class="stamp-chip" type="button"><span class="sc-seal" aria-hidden="true">印</span><span class="sc-main"><b id="stamp-progress">已点亮 0 / 34 省</b><i>点亮中国 · 集章册</i></span><span class="sc-arrow" aria-hidden="true">›</span></button>
       <div class="place-stats">
         <div class="stat-block"><span id="stat-fire" class="stat-value">0</span><span class="stat-label">朵烟花</span></div>
         <div class="stat-block"><span id="stat-share" class="stat-value">0</span><span class="stat-label">条留言</span></div>
@@ -1462,6 +1525,8 @@ html[data-theme="light"] .cc-seal{box-shadow:0 8px 18px -8px rgba(180,50,40,.55)
 <div id="lantern-modal" class="modal" hidden><section class="modal-panel lantern-panel" role="dialog" aria-modal="true" aria-labelledby="lantern-title"><div class="modal-head"><div><h2 id="lantern-title">放一盏孔明灯</h2><p>把心愿写在灯上，让它从你的地点缓缓升空。</p></div><button id="lantern-close" class="modal-close" type="button" aria-label="关闭">×</button></div><div id="lantern-target" class="form-target"></div><label class="field-label" for="lantern-text">灯上的心愿</label><textarea id="lantern-text" class="form-textarea lantern-input" maxlength="36" placeholder="愿家人平安，岁岁常欢愉"></textarea><div class="form-row"><span class="lantern-hint">心愿也会化作一条弹幕划过夜空</span><span id="lantern-count" class="char-count">0 / 36</span></div><div class="modal-actions"><button id="lantern-cancel" class="btn btn-secondary" type="button">取消</button><button id="lantern-submit" class="btn btn-primary" type="button">放飞孔明灯</button></div></section></div>
 
 <div id="fortune-modal" class="modal" hidden><section class="modal-panel fortune-panel" role="dialog" aria-modal="true" aria-labelledby="fortune-title"><div class="modal-head"><div><h2 id="fortune-title">摇一支新年签</h2><p>古有岁首求签，讨一个新年好彩头。</p></div><button id="fortune-x" class="modal-close" type="button" aria-label="关闭" onclick="document.getElementById('fortune-close').click()">×</button></div><div id="fortune-stage" class="fortune-stage"></div><div class="modal-actions"><button id="fortune-again" class="btn btn-secondary" type="button" hidden>再摇一次</button><button id="fortune-close" class="btn btn-primary" type="button">收下这支签</button></div></section></div>
+
+<div id="stamp-modal" class="modal" hidden><section class="modal-panel stamp-panel" role="dialog" aria-modal="true" aria-labelledby="stamp-title"><div class="modal-head"><div><h2 id="stamp-title">点亮中国 · 集章册</h2><p>每到一个省份放烟花或许愿，就盖下一枚朱砂印。</p></div><button id="stamp-close" class="modal-close" type="button" aria-label="关闭">×</button></div><div id="stamp-summary" class="stamp-summary"></div><div id="stamp-grid" class="stamp-grid"></div><div class="modal-actions stamp-actions"><button id="stamp-poster-btn" class="btn btn-secondary" type="button">生成跨年海报</button><button id="stamp-go" class="btn btn-primary" type="button">继续点亮</button></div><div id="poster-wrap" class="poster-wrap" hidden><img id="poster-img" alt="我的跨年地图 2027 战绩海报"><a id="poster-download" class="btn btn-primary" download="跨年地图2027.png">保存海报</a></div></section></div>
 
 <div id="lightbox" class="lightbox" hidden><button id="lb-close" class="lightbox-close" type="button" aria-label="关闭照片">×</button><img id="lb-img" alt="分享照片大图"><div id="lb-cap" class="lightbox-cap"></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -3110,6 +3175,7 @@ function recordFire(place){
   if(fires.length > 4000) fires = fires.slice(-4000);
   saveJSON(LS_FIRE, fires);
   rebuildAgg();
+  if(typeof recordStamp === 'function') recordStamp(place);
 }
 
 /* ===== 地点链接：使用区划码，列表顺序变化后仍然有效 ===== */
@@ -4177,6 +4243,7 @@ function submitLantern(){
   wishes.unshift(rec);
   if(wishes.length > 80) wishes = wishes.slice(0, 80);
   saveJSON(WISH_KEY, wishes);
+  if(typeof recordStamp === 'function') recordStamp(place);
   var a = showArea();
   var sp = screenPointForPlace(place) || {x:(a.l + a.r)/2, y:a.t + a.h*0.72};
   lanternFx.push({
@@ -4251,6 +4318,141 @@ function openFortuneModal(){
 }
 
 /* ---------- 绑定 ---------- */
+/* ===== v20 点亮中国 · 集章册 + 我的足迹 + 跨年海报 ===== */
+var STAMP_KEY = 'nymap_stamps_v1';
+var stamps = (function(){ try{ var v = JSON.parse(localStorage.getItem(STAMP_KEY) || '{}'); return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }catch(e){ return {}; } })();
+function validStampKeys(){ return Object.keys(CULTURE_PROV); }
+function stampCount(){
+  var n = 0, ks = validStampKeys();
+  for(var i=0;i<ks.length;i++) if(stamps[ks[i]] && stamps[ks[i]].n > 0) n++;
+  return n;
+}
+function recordStamp(place){
+  if(!place || !place.codes || !place.codes.length) return;
+  var k = String(place.codes[0]).slice(0,2);
+  if(!CULTURE_PROV[k]) return;
+  var st = stamps[k] || {n:0, first:Date.now()};
+  st.n++; st.last = Date.now();
+  stamps[k] = st;
+  try{ localStorage.setItem(STAMP_KEY, JSON.stringify(stamps)); }catch(e){}
+  updateStampChip();
+}
+function updateStampChip(){
+  var el = $('stamp-progress'); if(!el) return;
+  var n = stampCount();
+  el.textContent = '已点亮 ' + n + ' / 34 省';
+}
+function renderStampModal(){
+  var ks = validStampKeys(), n = 0, total = 0, i, k, c, st, on;
+  var html = '';
+  for(i=0;i<ks.length;i++){
+    k = ks[i]; c = CULTURE_PROV[k]; st = stamps[k]; on = !!(st && st.n > 0);
+    if(on){ n++; total += st.n; }
+    html += '<div class="stamp-tile' + (on ? ' is-on' : '') + '" title="' + c.name + (on ? ' · 已点亮 ' + st.n + ' 次' : ' · 尚未点亮') + '">'
+      + '<div class="st-seal">' + c.seal + '</div>'
+      + '<div class="st-name">' + c.name + '</div>'
+      + '<div class="st-meta">' + (on ? '已点亮 ×' + st.n : '待点亮') + '</div></div>';
+  }
+  $('stamp-grid').innerHTML = html;
+  var wishCount = (typeof wishes !== 'undefined' && wishes.length) ? wishes.length : 0;
+  var shareCount = (typeof shares !== 'undefined') ? shares.length : 0;
+  var f = fortuneSaved();
+  var lastFortune = f ? (FORTUNES[f.idx] ? FORTUNES[f.idx].grade + ' · ' + FORTUNES[f.idx].title : '已抽签') : '还没抽';
+  $('stamp-summary').innerHTML = '<div class="sm-cell"><b>' + n + '<small>/34</small></b><span>点亮省份</span></div>'
+    + '<div class="sm-cell"><b>' + total + '</b><span>我的烟花</span></div>'
+    + '<div class="sm-cell"><b>' + wishCount + '</b><span>孔明灯心愿</span></div>'
+    + '<div class="sm-cell"><b>' + (n >= 34 ? '全图点亮' : n >= 10 ? '半壁江山' : n >= 3 ? '渐入佳境' : '刚刚出发') + '</b><span>当前称号</span></div>'
+    + '<p class="sm-note">最近一支新年签：<strong>' + lastFortune + '</strong> · 当前留言 ' + shareCount + ' 条</p>';
+}
+function openStampModal(){
+  renderStampModal();
+  var pw = $('poster-wrap'); if(pw) pw.hidden = true;
+  openDialog('stamp-modal', 'stamp-close');
+}
+function makePoster(){
+  var n = stampCount(), total = 0, ks = validStampKeys(), picked = [], i, k, st;
+  for(i=0;i<ks.length;i++){ k = ks[i]; st = stamps[k]; if(st && st.n > 0){ total += st.n; picked.push(CULTURE_PROV[k]); } }
+  var wishCount = (typeof wishes !== 'undefined') ? wishes.length : 0;
+  var c = document.createElement('canvas'); c.width = 750; c.height = 1030;
+  var g = c.getContext('2d');
+  // 深空底 + 灯火
+  var bg = g.createLinearGradient(0,0,0,1030);
+  bg.addColorStop(0,'#050816'); bg.addColorStop(.45,'#0b1232'); bg.addColorStop(1,'#141238');
+  g.fillStyle = bg; g.fillRect(0,0,750,1030);
+  for(i=0;i<90;i++){
+    var sx = (i*197 + 53) % 750, sy = (i*331 + 47) % 760, ss = (i%5===0)?2.4:1.2;
+    g.globalAlpha = .25 + ((i*37)%50)/100; g.fillStyle = i%7===0 ? '#ffd88a' : '#e8efff';
+    g.beginPath(); g.arc(sx, sy, ss, 0, 6.283); g.fill();
+  }
+  g.globalAlpha = 1;
+  // 暖金光雾
+  var glow = g.createRadialGradient(375, 460, 20, 375, 460, 360);
+  glow.addColorStop(0,'rgba(255,170,80,.30)'); glow.addColorStop(.55,'rgba(255,120,90,.10)'); glow.addColorStop(1,'rgba(255,120,90,0)');
+  g.fillStyle = glow; g.fillRect(0,90,750,760);
+  // 标题
+  g.textAlign = 'center'; g.fillStyle = '#ffd9a0'; g.font = '500 22px "Microsoft YaHei",sans-serif';
+  g.fillText('我 的 跨 年 地 图 · 2027', 375, 92);
+  var grad = g.createLinearGradient(0,140,0,330);
+  grad.addColorStop(0,'#fff6d8'); grad.addColorStop(.42,'#ffcf6a'); grad.addColorStop(.72,'#ff7a59'); grad.addColorStop(1,'#ff3f8f');
+  g.font = '800 170px Bahnschrift,"Arial Narrow",sans-serif'; g.fillStyle = grad;
+  g.shadowColor = 'rgba(255,140,80,.55)'; g.shadowBlur = 46;
+  g.fillText('2027', 375, 300); g.shadowBlur = 0;
+  g.font = '700 40px "SimSun","Songti SC",serif'; g.fillStyle = '#fff6e6';
+  g.fillText('点 亮 我 的 中 国 印 记', 375, 378);
+  // 大数字
+  var chips = [
+    ['点亮省份', n + ' / 34'], ['我的烟花', String(total) + ' 朵'], ['孔明灯心愿', String(wishCount) + ' 盏']
+  ];
+  for(i=0;i<chips.length;i++){
+    var cx = 145 + i*230;
+    g.fillStyle = 'rgba(255,255,255,.07)'; g.strokeStyle = 'rgba(255,210,140,.28)'; g.lineWidth = 1.5;
+    posterRoundRect(g, cx-100, 430, 200, 112, 22); g.fill(); g.stroke();
+    g.fillStyle = '#ffd9a0'; g.font = '600 18px "Microsoft YaHei",sans-serif'; g.fillText(chips[i][0], cx, 466);
+    g.fillStyle = '#fff6e6'; g.font = '700 34px Bahnschrift,"Microsoft YaHei",sans-serif'; g.fillText(chips[i][1], cx, 514);
+  }
+  // 已得印章
+  g.font = '600 20px "Microsoft YaHei",sans-serif'; g.fillStyle = '#ffcf9a';
+  g.fillText(n ? '我 已 经 盖 下 的 朱 砂 印' : '第 一 枚 印 章 ， 等 你 来 盖', 375, 606);
+  var show = picked.slice(0, 8);
+  if(!show.length){ show = [CULTURE_ROOT]; }
+  var per = Math.min(6, Math.max(3, show.length));
+  var rows = Math.ceil(show.length / per);
+  for(i=0;i<show.length;i++){
+    var cc = show[i], col = i % per, row = Math.floor(i / per);
+    var totalW = per * 92, ox = (750 - totalW)/2 + col*92 + 46;
+    var oy = 668 + row*112;
+    g.fillStyle = '#c22a24'; posterRoundRect(g, ox-32, oy-32, 64, 64, 11); g.fill();
+    g.strokeStyle = 'rgba(255,225,190,.7)'; g.lineWidth = 2; posterRoundRect(g, ox-32, oy-32, 64, 64, 11); g.stroke();
+    g.fillStyle = '#fff3e2'; g.font = '700 23px "SimSun","Songti SC",serif'; g.textBaseline = 'middle';
+    g.fillText(cc.seal, ox, oy+1); g.textBaseline = 'alphabetic';
+    g.fillStyle = '#ffe3bd'; g.font = '500 15px "Microsoft YaHei",sans-serif'; g.fillText(cc.name, ox, oy+54);
+  }
+  if(picked.length > 8){ g.fillStyle = 'rgba(255,220,170,.72)'; g.font = '500 17px "Microsoft YaHei",sans-serif'; g.fillText('… 还有 ' + (picked.length - 8) + ' 枚印章', 375, 668 + rows*112 + 16); }
+  // 底
+  g.fillStyle = 'rgba(255,220,170,.7)'; g.font = '500 18px "Microsoft YaHei",sans-serif';
+  g.fillText('这个跨年夜，来我的地图上点一盏灯', 375, 934);
+  g.fillStyle = '#ffcf9a'; g.font = '700 24px Bahnschrift,"Microsoft YaHei",sans-serif';
+  g.fillText('www.qingqiu.abrdns.com', 375, 974);
+  g.fillStyle = 'rgba(200,210,240,.45)'; g.font = '400 14px "Microsoft YaHei",sans-serif';
+  g.fillText('跨年地图 2027 · 零点一分钟烟花秀', 375, 1004);
+  var url = c.toDataURL('image/png');
+  $('poster-img').src = url; $('poster-download').href = url;
+  var pw = $('poster-wrap'); pw.hidden = false;
+  try{ pw.scrollIntoView({behavior:'smooth', block:'nearest'}); }catch(e){}
+}
+function posterRoundRect(g, x, y, w, h, r){
+  g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath();
+}
+function initV20(){
+  updateStampChip();
+  var b1 = $('btn-stamps'); if(b1) b1.addEventListener('click', openStampModal);
+  var c1 = $('stamp-close'); if(c1) c1.addEventListener('click', function(){ closeDialog('stamp-modal'); });
+  var g1 = $('stamp-go'); if(g1) g1.addEventListener('click', function(){ closeDialog('stamp-modal'); });
+  var p1 = $('stamp-poster-btn'); if(p1) p1.addEventListener('click', makePoster);
+  var m1 = $('stamp-modal'); if(m1) m1.addEventListener('click', function(e){ if(e.target === m1) closeDialog('stamp-modal'); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && $('stamp-modal') && !$('stamp-modal').hidden) closeDialog('stamp-modal'); });
+}
+
 function setLocSheetOpen(open){
   var app = $('app-main'); if(!app || window.innerWidth > 900) return;
   if(open){ app.classList.remove('sheet-feed'); app.classList.add('sheet-loc'); }
@@ -5236,6 +5438,7 @@ function init(){
   renderPreview();
   initV16();
   initV17();
+  initV20();
   updateDanmakuUI();
   updateCountdown();
   setInterval(updateCountdown, 1000);
