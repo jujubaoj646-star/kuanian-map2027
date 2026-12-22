@@ -1468,6 +1468,13 @@ html[data-theme="light"] .letter-lock-note b{color:#a83826}
   .letter-list{max-height:38dvh}
   .letter-feature h3{font-size:17px}
 }
+
+
+/* ===== v22 匿名信箱未读徽标 ===== */
+#btn-letterbox{position:relative}
+.letter-badge{position:absolute;top:-5px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;display:grid;place-items:center;font-family:var(--font-num);font-size:10.5px;font-weight:700;line-height:1;color:#2a0b18;background:var(--grad-fire);box-shadow:0 3px 8px rgba(255,110,90,.6);border:1.5px solid #fff3e0;pointer-events:none}
+.letter-badge.is-open{background:#39d39a;color:#052519;border-color:#eafff6}
+html[data-theme="light"] .letter-badge{border-color:#fff}
 </style>
 </head>
 <body>
@@ -1546,7 +1553,7 @@ html[data-theme="light"] .letter-lock-note b{color:#a83826}
         <button id="btn-enter" class="btn btn-secondary" type="button" hidden>进入下一级</button>
         <div class="wish-row">
           <button id="btn-lantern" class="btn btn-secondary wish-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6M8.2 4.6c-1.8 2.2-2.2 5-2.2 6.6 0 2.6.7 4.6 1.4 5.8h9.2c.7-1.2 1.4-3.2 1.4-5.8 0-1.6-.4-4.4-2.2-6.6M9.6 17h4.8M12 17v3.6M12 9v5"/></svg>放孔明灯</button>
-          <button id="btn-letterbox" class="btn btn-secondary wish-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>匿名信箱</button>
+          <button id="btn-letterbox" class="btn btn-secondary wish-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>匿名信箱<span id="letter-badge" class="letter-badge" hidden></span></button>
           <button id="btn-fortune" class="btn btn-secondary wish-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8l1 3H7zM7.5 6.5h9V19a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 19zM10 10h4M10 13h4"/></svg>摇新年签</button>
         </div>
       </div>
@@ -4572,6 +4579,7 @@ function renderLetterGuest(box, when){
   });
 }
 function renderLetterOwner(data, box, when){
+  try{ updateLetterBadge(data || {exists:false, count:0}); }catch(e){}
   data = data || {exists:false, count:0, unlocked:false, unlockAt: when === 'spring' ? Date.parse('2027-02-06T00:00:00+08:00') : Date.parse('2027-01-01T00:00:00+08:00')};
   $('letter-title').textContent = data.unlocked ? '零点已开启 · 你的匿名信箱' : '匿名跨年信箱';
   $('letter-sub').textContent = data.unlocked ? '这些是朋友们悄悄写给你的话' : '把链接发给朋友，他们写的话要等到零点才能被读到。';
@@ -4613,6 +4621,16 @@ function enterLetterOwner(){
     renderLetterOwner(null, id, when);
   });
 }
+function updateLetterBadge(data){
+  var b = $('letter-badge'), btn = $('btn-letterbox'); if(!b) return;
+  if(data){
+    if(data.count > 0 && data.exists !== false){ b.hidden = false; b.textContent = data.unlocked ? '开' : String(data.count); b.classList.toggle('is-open', !!data.unlocked); if(btn) btn.title = data.unlocked ? '匿名信箱已开启，有 ' + data.count + ' 条悄悄话' : '已有 ' + data.count + ' 位朋友悄悄写了话'; }
+    else { b.hidden = true; if(btn) btn.title = '匿名信箱'; }
+    return;
+  }
+  if(!myBox) return;
+  letterReq('GET', null, myBox).then(function(d){ updateLetterBadge(d && d.exists ? d : null); }).catch(function(){});
+}
 function openLetterModal(){
   var p = new URLSearchParams(location.search);
   var box = p.get('box') || '';
@@ -4629,6 +4647,8 @@ function initV21(){
   if(/^[A-Za-z0-9_-]{4,24}$/.test(box) && box !== myBox){
     setTimeout(function(){ openDialog('letter-modal', 'letter-close'); renderLetterGuest(box, q.get('when') === 'spring' ? 'spring' : 'newyear'); }, 900);
   }
+  updateLetterBadge();
+  if(!window.__letterBadgeTimer) window.__letterBadgeTimer = setInterval(function(){ if(myBox) updateLetterBadge(); }, 60000);
   // 开场进场动画：一转、亮字、揭幕
   var veil = $('intro-veil');
   if(veil){
@@ -4956,6 +4976,7 @@ function endCelebration(){
   if(!danmakuOn){ danmakuItems.length = 0; dmLaneBusy = []; }
   updateDanmakuUI();
   if(wasFormal) toast('零点烟花秀结束 · 2027 新年快乐');
+  if(wasFormal && myBox){ letterReq('GET', null, myBox).then(function(d){ if(d && d.exists && d.unlocked){ updateLetterBadge(d); if(d.count > 0) setTimeout(function(){ toast('你的匿名信箱已开启：' + d.count + ' 条悄悄话等你读'); }, 3200); } }).catch(function(){}); }
 }
 
 /* ---------- 弹幕 ---------- */
