@@ -1636,6 +1636,20 @@ html[data-theme="light"] #mobile-actions #mobile-place{color:#5a2a3a!important}
 html[data-theme="light"] .stat-label{color:rgba(110,60,70,.72)!important}
 html[data-theme="light"] .lit-label{color:rgba(150,80,60,.75)!important}
 html[data-theme="light"] .invite{color:rgba(120,60,60,.7)!important}
+
+
+/* ===== v35 产品细节 ===== */
+::selection{background:rgba(255,150,90,.45);color:#fff8ec}
+*{scrollbar-width:thin;scrollbar-color:rgba(255,180,110,.38) transparent}
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(255,190,110,.55),rgba(220,80,90,.5));border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+:focus-visible{outline:2px solid rgba(255,196,130,.8);outline-offset:2px;border-radius:8px}
+button{-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:no-preference){
+  .intro-veil{animation:veilOut .62s ease 1.88s forwards,ivBg 2.6s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes ivBg{0%{background-size:114% auto;background-position:50% 38%}100%{background-size:104% auto;background-position:50% 48%}}
+}
 </style>
 </head>
 <body>
@@ -4943,6 +4957,7 @@ function updateCountdown(){
   $('cd-hm').textContent = hours + ':' + minutes;
   $('cd-sec').textContent = seconds;
   $('cd-total').textContent = String(diff);
+  try{ document.title = (left > 0 ? '距 2027 还有 ' + days + ' 天 ' + hours + ':' + minutes + ':' + seconds : '2027 已到来 · 新年快乐') + ' · 跨年地图'; }catch(e){}
   var fc = $('final-count');
   if(fc){ if(left > 0 && left <= 10000){ fc.hidden = false; var fcn = fc.querySelector('.fc-num'); var secs = Math.ceil(left / 1000); if(fcn && fcn.textContent !== String(secs)){ fcn.textContent = String(secs); fcn.classList.remove('tick'); void fcn.offsetWidth; fcn.classList.add('tick'); } } else fc.hidden = true; }
   var cdBox = document.querySelector('.countdown');
