@@ -1520,6 +1520,53 @@ html[data-theme="night"] .brand-name{color:#ffe9c8}
 .fc-tip{margin-top:-8px;font-family:var(--font-dis);font-size:clamp(18px,3vw,30px);letter-spacing:.5em;padding-left:.5em;color:#ffe6c0;text-shadow:0 4px 22px rgba(255,140,80,.6)}
 @media (max-width:900px){.fc-num{font-size:clamp(170px,52vw,280px)}.fc-tip{letter-spacing:.32em;padding-left:.32em}}
 @media (prefers-reduced-motion:reduce){.fc-num.tick{animation:none!important}}
+
+
+/* ===== v26 品牌组件统一：星夜鎏金 × 朱砂红 ===== */
+:root{--grad-fire:linear-gradient(120deg,#ffb347 0%,#ff5e62 55%,#e01e5a 100%);--grad-brand:linear-gradient(135deg,#ffe1a3 0%,#ff9a52 38%,#ff4f6d 72%,#c4186e 100%)}
+.btn-primary{background:var(--grad-brand)!important;color:#260715!important;font-weight:700!important;letter-spacing:.1em;border:1px solid rgba(255,232,190,.55)!important;box-shadow:0 14px 32px -12px rgba(255,90,90,.65),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(130,20,40,.22)!important;position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 28%,rgba(255,255,255,.38) 46%,transparent 62%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 18px 40px -12px rgba(255,110,90,.78),inset 0 1px 0 rgba(255,255,255,.6)!important}
+.btn-primary:hover::after{transform:translateX(120%)}
+.btn-secondary,.btn-quiet{background:linear-gradient(150deg,rgba(255,255,255,.085),rgba(255,255,255,.035))!important;border:1px solid rgba(255,204,140,.22)!important;color:#ffeed6!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 24px -18px rgba(0,0,0,.6)}
+.btn-secondary:hover,.btn-quiet:hover{border-color:rgba(255,204,140,.52)!important;background:linear-gradient(150deg,rgba(255,196,120,.18),rgba(255,120,110,.08))!important;color:#fff7e8!important}
+html[data-theme="light"] .btn-secondary,html[data-theme="light"] .btn-quiet{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,246,238,.82))!important;border-color:rgba(220,130,90,.28)!important;color:#4a2440!important}
+html[data-theme="light"] .btn-secondary:hover,html[data-theme="light"] .btn-quiet:hover{border-color:rgba(220,110,70,.55)!important;color:#a83420!important}
+/* 面板：暖金描边 + 顶部高光 */
+#location-panel,#feed-panel{background:linear-gradient(168deg,rgba(20,26,62,.94) 0%,rgba(11,15,38,.96) 55%,rgba(16,13,36,.97) 100%)!important;border:1px solid rgba(255,204,140,.2)!important;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,236,200,.16),inset 0 0 60px rgba(255,150,90,.04)!important}
+#location-panel::before{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,214,150,.55),transparent);pointer-events:none}
+#location-panel{position:relative}
+.feed-title-row h2,.modal-head h2{background:linear-gradient(180deg,#fff3dc,#ffd08a 55%,#ff9a6a);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+html[data-theme="light"] .feed-title-row h2,html[data-theme="light"] .modal-head h2{background:linear-gradient(180deg,#3a1d48,#a23a2a);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+/* 搜索框 */
+.head-search{background:linear-gradient(150deg,rgba(16,21,52,.86),rgba(10,13,34,.9))!important;border:1px solid rgba(255,204,140,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 16px 36px -20px rgba(0,0,0,.7)!important}
+.head-search:focus-within{border-color:rgba(255,196,130,.55)!important;box-shadow:0 0 0 3px rgba(255,160,90,.13),inset 0 1px 0 rgba(255,255,255,.1)!important}
+html[data-theme="light"] .head-search{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,247,240,.86))!important;border-color:rgba(220,140,100,.26)!important}
+/* 地图工具按钮 */
+.map-tools{background:linear-gradient(160deg,rgba(18,24,58,.78),rgba(9,12,32,.82))!important;border:1px solid rgba(255,204,140,.18)!important;box-shadow:0 14px 34px -14px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08)!important}
+.map-btn{color:rgba(235,226,255,.86)}
+.map-btn:hover{background:rgba(255,196,120,.16)!important;color:#ffe2b0!important}
+html[data-theme="light"] .map-tools{background:rgba(255,255,255,.86)!important;border-color:rgba(220,140,100,.24)!important}
+/* 留言卡片 */
+.share{background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.025))!important;border:1px solid rgba(255,214,160,.13)!important;border-radius:18px!important;transition:transform .2s,border-color .2s,background .2s}
+.share:hover{transform:translateY(-2px);border-color:rgba(255,196,130,.36)!important;background:linear-gradient(160deg,rgba(255,196,120,.11),rgba(255,120,110,.05))!important}
+.share::before{background:linear-gradient(180deg,#ffd27a,#ff5e62)!important}
+.filter-btn{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,204,140,.14)!important;color:rgba(230,225,250,.78)!important}
+.filter-btn.active{background:var(--grad-brand)!important;color:#260715!important;border-color:rgba(255,230,190,.5)!important;font-weight:700;box-shadow:0 8px 20px -8px rgba(255,100,90,.6)}
+html[data-theme="light"] .filter-btn{background:rgba(255,255,255,.65)!important;border-color:rgba(220,140,100,.18)!important;color:#4a2a48!important}
+html[data-theme="light"] .filter-btn.active{background:var(--grad-brand)!important;color:#260715!important}
+/* 弹窗 */
+.modal-panel{background:linear-gradient(168deg,rgba(22,28,66,.97),rgba(11,13,34,.98) 62%,rgba(22,14,38,.98))!important;border:1px solid rgba(255,204,140,.24)!important;box-shadow:0 40px 100px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,236,200,.16)!important}
+.modal-head h2{letter-spacing:.12em!important}
+.field-label,.cc-greet,.place-meta{letter-spacing:.02em}
+/* 徽标 / 灯泡 / 印章微动效 */
+.culture-card{transition:border-color .25s,transform .25s}
+.culture-card:hover{border-color:rgba(255,204,140,.5)!important;transform:translateY(-1px)}
+.stat-value{background:linear-gradient(180deg,#fff1d6,#ffc57a 55%,#ff8364);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 4px 14px rgba(255,120,80,.25))}
+html[data-theme="light"] .stat-value{background:linear-gradient(180deg,#b23a26,#e0562a);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+/* 手机底部操作栏 */
+#mobile-actions{background:linear-gradient(160deg,rgba(20,25,58,.9),rgba(8,10,26,.92))!important;border:1px solid rgba(255,204,140,.22)!important;box-shadow:0 20px 50px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,236,200,.12)!important}
+html[data-theme="light"] #mobile-actions{background:rgba(255,255,255,.9)!important;border-color:rgba(220,140,100,.24)!important}
 </style>
 </head>
 <body>
