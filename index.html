@@ -1700,6 +1700,33 @@ html[data-theme="light"] .app-version{color:#9a3a22;border-color:rgba(200,120,80
   .zero-sheep{width:110px;height:110px}
 }
 @media (prefers-reduced-motion:reduce){.iv-horse,.iv-sheep,.iv-arrow,.zero-sheep{animation:none!important}}
+
+
+/* ===== v38 节庆流光：随北京时间流动的梅子酒红→朱砂金渐变，彻底告别纯黑 ===== */
+html[data-theme="night"], html[data-theme="night"] body{background:linear-gradient(180deg,var(--fest-1,#3a1048) 0%,var(--fest-2,#7a1652) 45%,var(--fest-3,#c2264d) 82%,var(--fest-4,#ff7a55) 100%)!important}
+html[data-theme="night"] .topbar{background:linear-gradient(180deg,rgba(74,18,64,.86),rgba(126,24,74,.62) 60%,rgba(140,30,78,.28))!important;border-bottom:1px solid rgba(255,196,140,.28)!important;box-shadow:0 14px 34px -20px rgba(80,10,40,.6)!important;-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35)}
+html[data-theme="night"] .brand-name{color:#fff0d2!important;text-shadow:0 2px 12px rgba(255,120,70,.55)}
+html[data-theme="night"] .head-search{background:linear-gradient(150deg,rgba(86,20,70,.68),rgba(60,14,58,.6))!important;border-color:rgba(255,200,140,.32)!important;box-shadow:inset 0 1px 0 rgba(255,236,200,.16),0 16px 36px -20px rgba(60,8,30,.6)!important}
+html[data-theme="night"] #location-panel,html[data-theme="night"] #feed-panel{background:linear-gradient(168deg,rgba(86,20,68,.86) 0%,rgba(70,14,60,.84) 52%,rgba(104,22,64,.82) 100%)!important;border:1px solid rgba(255,204,140,.34)!important;box-shadow:0 30px 80px -24px rgba(50,6,30,.65),inset 0 1px 0 rgba(255,236,200,.24),inset 0 0 70px rgba(255,150,90,.10)!important;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3)}
+html[data-theme="night"] .map-tools,html[data-theme="night"] .dm-gear,html[data-theme="night"] .danmaku-toggle{background:linear-gradient(160deg,rgba(92,22,74,.78),rgba(66,14,60,.78))!important;border-color:rgba(255,204,140,.34)!important;color:#ffe6c8!important}
+html[data-theme="night"] .share{background:linear-gradient(160deg,rgba(255,225,190,.11),rgba(255,150,120,.05))!important;border-color:rgba(255,214,160,.22)!important}
+html[data-theme="night"] .share:hover{background:linear-gradient(160deg,rgba(255,210,150,.18),rgba(255,120,110,.09))!important}
+html[data-theme="night"] .filter-btn{background:rgba(255,225,190,.09)!important;border-color:rgba(255,204,140,.22)!important;color:#ffe4cc!important}
+html[data-theme="night"] .culture-card{background:linear-gradient(145deg,rgba(255,190,110,.16),rgba(255,120,110,.08) 60%,rgba(255,255,255,.05))!important;border-color:rgba(255,204,140,.3)!important}
+html[data-theme="night"] .stamp-chip{background:linear-gradient(135deg,rgba(255,196,110,.16),rgba(230,70,70,.14))!important;border-color:rgba(255,204,140,.34)!important}
+html[data-theme="night"] .modal-panel{background:linear-gradient(168deg,rgba(86,20,68,.96),rgba(64,12,56,.97) 60%,rgba(104,22,64,.97))!important;border-color:rgba(255,204,140,.38)!important}
+html[data-theme="night"] .dm-panel{background:linear-gradient(168deg,rgba(92,22,74,.96),rgba(60,14,56,.97))!important;border-color:rgba(255,204,140,.34)!important;color:#fff1e2}
+html[data-theme="night"] .dm-seg{background:rgba(255,225,190,.1)!important;border-color:rgba(255,204,140,.2)!important}
+html[data-theme="night"] .dm-seg button{color:#ffdcc4}
+html[data-theme="night"] #mobile-actions{background:linear-gradient(160deg,rgba(86,20,68,.94),rgba(62,12,56,.95))!important;border-color:rgba(255,204,140,.36)!important}
+html[data-theme="night"] .lamp-bubble{background:linear-gradient(150deg,rgba(94,22,74,.97),rgba(62,12,56,.97))!important;border-color:rgba(255,204,140,.44)!important}
+html[data-theme="night"] .toast{background:rgba(86,20,68,.94)!important;border-color:rgba(255,204,140,.4)!important}
+html[data-theme="night"] .map-note{background:linear-gradient(160deg,rgba(86,20,68,.9),rgba(62,12,56,.92))!important;border-color:rgba(255,204,140,.3)!important}
+html[data-theme="night"] .place-name,html[data-theme="night"] .place-meta{color:#fff0dc!important}
+html[data-theme="night"] .place-meta,html[data-theme="night"] .location-note,html[data-theme="night"] .invite{color:rgba(255,224,205,.76)!important}
+html[data-theme="night"] .s-text{color:#fff1e4!important}
+html[data-theme="night"] .s-meta,html[data-theme="night"] .s-names{color:rgba(255,210,195,.72)!important}
+html[data-theme="night"] .intro-veil{background-color:#3a1048!important}
 </style>
 </head>
 <body>
@@ -4953,7 +4980,55 @@ function initV17(){
   if(mf) mf.addEventListener('click', function(){ var app = $('app-main'); if(app){ app.classList.remove('sheet-loc'); } });
 }
 
+/* ===== v38 随北京时间流动的喜庆渐变天空（拒绝纯黑） ===== */
+var _lastFestKey = '';
+function festHex(c){ return 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')'; }
+function hexRgb(h){ h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
+function lerpRgb(a,b,t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
+function festivalPalette(nowMs){
+  var bj = new Date(nowMs + 8 * 3600000);
+  var hour = bj.getUTCHours() + bj.getUTCMinutes() / 60;
+  // 四段喜庆色：深夜梅子紫红 → 清晨玫红 → 午后朱砂金 → 傍晚绛紫玫红（没有黑）
+  var keys = [
+    [0,  ['#3a1048','#7a1652','#c2264d','#ff7a55']],
+    [6,  ['#4a1550','#98205a','#e2454d','#ff9a5c']],
+    [12, ['#6a1d58','#c23a56','#f0694a','#ffc470']],
+    [18, ['#451248','#8e1c4e','#d83648','#ff8a52']],
+    [24, ['#3a1048','#7a1652','#c2264d','#ff7a55']]
+  ];
+  var i = 0; while(i < keys.length - 2 && hour >= keys[i+1][0]) i++;
+  var a = keys[i], b = keys[i+1];
+  var t = (hour - a[0]) / (b[0] - a[0]); t = t*t*(3-2*t);
+  // 越接近零点越热烈：朱红与金色权重提高
+  var left = TARGET - nowMs;
+  var warm = Math.max(0, Math.min(1, 1 - left / (1000 * 3600 * 24)));
+  var out = [];
+  for(var k=0;k<4;k++){
+    var c = lerpRgb(hexRgb(a[1][k]), hexRgb(b[1][k]), t);
+    if(k >= 2) c = lerpRgb(c, [255, k===2 ? 96 : 150, k===2 ? 60 : 70], warm * 0.28);
+    out.push(festHex(c));
+  }
+  return out;
+}
+function updateFestivalSky(force){
+  var cols = festivalPalette(syncedNow());
+  var key = cols.join('|');
+  if(!force && key === _lastFestKey) return;
+  _lastFestKey = key;
+  if(typeof NIGHT_P === 'object' && NIGHT_P && NIGHT_P.skyStops){
+    NIGHT_P.skyStops = [[0, cols[0]],[.42, cols[1]],[.78, cols[2]],[1, cols[3]]];
+    if(THEME === 'night' && typeof skyKey !== 'undefined'){ try{ skyKey = ''; }catch(e){} }
+  }
+  try{
+    document.documentElement.style.setProperty('--fest-1', cols[0]);
+    document.documentElement.style.setProperty('--fest-2', cols[1]);
+    document.documentElement.style.setProperty('--fest-3', cols[2]);
+    document.documentElement.style.setProperty('--fest-4', cols[3]);
+  }catch(e){}
+}
 function initV16(){
+  updateFestivalSky(true);
+  setInterval(function(){ updateFestivalSky(false); }, 60000);
   var b3 = $('btn-3d');
   if(b3){ b3.addEventListener('click', function(){ var on = toggleView3D(); toast(on ? '3D 立体视角已开启' : '已切回 2D 平面视角'); }); }
   toggleView3D(view3D);
