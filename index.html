@@ -2754,6 +2754,33 @@ function drawSatLights(ts){
   ctx.restore();
 }
 
+/* ===== v40 天体轨迹：随北京时间升落的暖阳与金月 ===== */
+function drawSkyOrb(ts){
+  var bj = new Date(syncedNow() + 8 * 3600000);
+  var hr = bj.getUTCHours() + bj.getUTCMinutes() / 60;
+  var isDay = hr >= 6 && hr < 18;
+  var t = isDay ? (hr - 6) / 12 : ((hr + 6) % 24) / 12;
+  t = Math.max(0.04, Math.min(0.96, t));
+  var x = W * (0.10 + 0.80 * t), arc = Math.sin(Math.PI * t);
+  var y = H * 0.34 - arc * H * 0.16;
+  var mobile = window.innerWidth <= 900;
+  var R = (isDay ? 58 : 44) * (mobile ? 0.78 : 1);
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  var g = ctx.createRadialGradient(x, y, 0, x, y, R * 3.4);
+  if(isDay){ g.addColorStop(0,'rgba(255,250,225,.95)'); g.addColorStop(.16,'rgba(255,220,140,.8)'); g.addColorStop(.46,'rgba(255,160,90,.26)'); g.addColorStop(1,'rgba(255,120,60,0)'); }
+  else{ g.addColorStop(0,'rgba(255,244,214,.95)'); g.addColorStop(.18,'rgba(255,222,160,.72)'); g.addColorStop(.48,'rgba(255,176,110,.22)'); g.addColorStop(1,'rgba(255,150,90,0)'); }
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R * 3.4, 0, 6.283); ctx.fill();
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.beginPath(); ctx.arc(x, y, isDay ? R * 0.42 : R * 0.3, 0, 6.283);
+  ctx.fillStyle = isDay ? 'rgba(255,249,228,.94)' : 'rgba(255,241,208,.95)'; ctx.fill();
+  if(!isDay){
+    ctx.fillStyle = 'rgba(255,230,180,.55)'; ctx.beginPath(); ctx.arc(x - R*.09, y - R*.06, R*.07, 0, 6.283); ctx.fill();
+    ctx.beginPath(); ctx.arc(x + R*.08, y + R*.08, R*.05, 0, 6.283); ctx.fill();
+  }
+  ctx.restore();
+}
+
 function drawBg(ts){
   var T = TP();
   var collapsedNow = $('app-main') && $('app-main').classList.contains('feed-collapsed');
@@ -2761,6 +2788,7 @@ function drawBg(ts){
   if(!skyLayer || skyKey !== key) buildSky();
   ctx.drawImage(skyLayer, 0, 0, W, H);
   drawStars(ts);
+  drawSkyOrb(ts);
 
   // 经纬网跟随地图缩放；整国视图只留极淡网格，钻进省级以下才浮出刻度数字
   var a = toWorld(0, 0), b = toWorld(W, H);
