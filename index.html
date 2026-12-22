@@ -1396,6 +1396,78 @@ html[data-theme="light"] .stamp-tile.is-on .st-meta{color:#a83a26}
   .stamp-actions{gap:8px}
   .stamp-actions .btn{min-height:46px;font-size:13.5px}
 }
+
+
+/* ===== v21 匿名跨年信箱 + 进场动画 ===== */
+.wish-row{grid-template-columns:repeat(3,1fr)!important}
+.wish-row .btn{font-size:11.5px!important;padding:0 2px!important;gap:4px!important}
+.wish-row .btn svg{width:15px!important;height:15px!important;flex:none}
+.letter-panel{width:min(500px,100%)}
+.letter-stage{min-height:220px;margin-top:10px}
+.letter-feature{text-align:center;padding:8px 4px 14px}
+.lf-icon{width:58px;height:58px;margin:0 auto 10px;border-radius:18px;display:grid;place-items:center;font-size:28px;color:#2a0b18;background:var(--grad-fire);box-shadow:0 12px 30px -10px rgba(255,110,90,.55)}
+.letter-feature h3{margin:0 0 8px;font-family:var(--font-dis);font-size:19px;letter-spacing:.04em;color:#ffe6c0}
+.letter-feature p{margin:0;font-size:12.5px;line-height:1.8;color:rgba(200,208,236,.76)}
+.letter-from{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:rgba(255,190,110,.1);border:1px solid rgba(255,190,110,.24);font-size:12px;color:rgba(255,220,170,.8);margin-bottom:6px}
+.letter-from b{color:#ffe2ae;font-weight:600}
+.letter-input{min-height:104px}
+.letter-lock-note{margin-top:10px;padding:9px 12px;border-radius:12px;background:rgba(255,190,110,.08);border:1px dashed rgba(255,190,110,.28);font-size:11.5px;line-height:1.7;color:rgba(255,220,175,.8)}
+.letter-lock-note b{color:#ffd9a0}
+.letter-linkbox{padding:11px 12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);margin-bottom:12px}
+.ll-label{font-size:11px;letter-spacing:.08em;color:rgba(200,208,236,.62);margin-bottom:6px}
+.letter-linkbox input{font-size:11.5px;height:38px;color:#dfe5ff;background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.1)}
+.ll-btns{display:flex;gap:8px;margin-top:8px}
+.ll-btns .btn{flex:1;min-height:40px;font-size:12.5px;border-radius:12px}
+.letter-sealed{text-align:center;padding:6px 6px 4px}
+.ls-envelope{position:relative;width:116px;height:78px;margin:6px auto 14px;border-radius:10px;background:linear-gradient(160deg,#ffe7b8,#e9a85c);box-shadow:0 18px 38px -16px rgba(255,150,80,.6);overflow:hidden}
+.ls-envelope::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 48%,rgba(120,50,20,.22) 49%,rgba(120,50,20,.22) 51%,transparent 52%),linear-gradient(-135deg,transparent 48%,rgba(120,50,20,.22) 49%,rgba(120,50,20,.22) 51%,transparent 52%)}
+.ls-flap{position:absolute;left:0;right:0;top:0;height:52px;background:linear-gradient(160deg,#ffd58a,#f2a84e);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;animation:flapBreathe 2.8s ease-in-out infinite}
+@keyframes flapBreathe{50%{transform:rotateX(14deg)}}
+.ls-heart{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:22px;color:#c22a24;text-shadow:0 2px 4px rgba(255,240,200,.7)}
+.letter-sealed h3{margin:0 0 8px;font-family:var(--font-dis);font-size:18px;letter-spacing:.04em;color:#ffe6c0;font-weight:600}
+.letter-sealed h3 b{color:#ff8a6a;font-family:var(--font-num);font-size:24px}
+.letter-sealed p{margin:0 0 14px;font-size:12px;line-height:1.8;color:rgba(200,208,236,.75)}
+.letter-sealed p b{color:#ffd9a0}
+.letter-refresh,.letter-sealed .btn{min-height:42px;padding:0 22px;border-radius:13px}
+.letter-list{display:flex;flex-direction:column;gap:9px;max-height:42dvh;overflow-y:auto;padding-right:2px}
+.letter-card{padding:13px 14px;border-radius:16px;background:linear-gradient(160deg,rgba(255,236,200,.12),rgba(255,190,120,.06));border:1px solid rgba(255,200,130,.22)}
+.lc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.lc-head b{font-size:12.5px;color:#ffd9a0;font-weight:600}
+.lc-head span{font-size:10px;letter-spacing:.1em;color:rgba(255,200,140,.55);padding:2px 7px;border-radius:99px;border:1px solid rgba(255,200,140,.22)}
+.letter-card p{margin:0;font-size:14px;line-height:1.75;color:#fff3e0;word-break:break-word}
+.letter-empty{font-size:12.5px;line-height:1.8;color:rgba(200,208,236,.7);text-align:center;padding:14px}
+.letter-loading{margin-top:8px;text-align:center;font-size:11.5px;color:rgba(255,200,140,.65)}
+html[data-theme="light"] .letter-feature h3,html[data-theme="light"] .letter-sealed h3{color:#2a1d48}
+html[data-theme="light"] .letter-feature p,html[data-theme="light"] .letter-sealed p{color:rgba(45,58,110,.75)}
+html[data-theme="light"] .letter-linkbox{background:rgba(255,255,255,.65);border-color:rgba(60,75,150,.1)}
+html[data-theme="light"] .letter-linkbox input{color:#1b2144;background:#fff;border-color:rgba(60,75,150,.14)}
+html[data-theme="light"] .letter-card{background:linear-gradient(160deg,rgba(255,240,220,.9),rgba(255,230,205,.75));border-color:rgba(210,120,80,.22)}
+html[data-theme="light"] .letter-card p{color:#3a1e2e}
+html[data-theme="light"] .lc-head b{color:#a83826}
+html[data-theme="light"] .letter-lock-note{background:rgba(255,170,100,.12);color:#8a3a24;border-color:rgba(210,120,70,.32)}
+html[data-theme="light"] .letter-lock-note b{color:#a83826}
+
+/* 开场进场动画 */
+.intro-veil{position:fixed;inset:0;z-index:300;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(90% 70% at 50% 42%,#131b46 0%,#070a1c 55%,#03040d 100%);animation:veilOut .62s ease 1.88s forwards;overflow:hidden}
+.intro-veil.is-out{animation:veilOut .62s ease forwards}
+@keyframes veilOut{to{opacity:0;visibility:hidden;transform:scale(1.06);filter:blur(6px)}}
+.iv-stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 70% 20%,#ffe6b0 50%,transparent 51%),radial-gradient(1.6px 1.6px at 82% 68%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 34% 78%,#bcd2ff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 58% 52%,#ffd9a0 50%,transparent 51%),radial-gradient(1px 1px at 12% 62%,#fff 50%,transparent 51%);opacity:.85;animation:ivStars 2.4s ease both}
+@keyframes ivStars{from{opacity:0;transform:scale(1.3)}to{opacity:.85;transform:none}}
+.iv-ring{position:absolute;width:min(66vw,330px);aspect-ratio:1;border-radius:50%;border:1.5px solid transparent;border-top-color:#ffd27a;border-right-color:rgba(255,120,130,.85);border-bottom-color:rgba(120,210,255,.55);box-shadow:0 0 60px rgba(255,150,90,.28),inset 0 0 50px rgba(255,170,90,.12);animation:ivSpin 1.3s cubic-bezier(.2,.8,.2,1) both}
+.iv-ring::after{content:"";position:absolute;inset:14%;border-radius:50%;border:1px dashed rgba(255,210,150,.34);animation:ivSpin 2.4s linear infinite reverse}
+@keyframes ivSpin{from{transform:rotateY(190deg) rotateZ(-70deg) scale(.55);opacity:0}60%{opacity:1}to{transform:rotateY(0) rotateZ(0) scale(1);opacity:1}}
+.iv-year{font-family:var(--font-num);font-weight:700;font-size:clamp(64px,13vw,132px);letter-spacing:.08em;line-height:1;background:linear-gradient(180deg,#fff7dd,#ffd36a 42%,#ff7a59 72%,#ff3f8f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 36px rgba(255,140,80,.6));animation:ivYear .9s cubic-bezier(.2,.8,.2,1) .32s both}
+@keyframes ivYear{from{opacity:0;transform:translateY(22px) scale(.82) rotateX(46deg);letter-spacing:.3em}to{opacity:1;transform:none;letter-spacing:.08em}}
+.iv-title{margin-top:6px;font-family:var(--font-dis);font-weight:700;font-size:clamp(22px,4vw,34px);letter-spacing:.4em;padding-left:.4em;color:#fff6e6;animation:ivText .8s ease .62s both}
+.iv-sub{margin-top:10px;font-size:12px;letter-spacing:.36em;padding-left:.36em;color:rgba(255,220,180,.72);animation:ivText .8s ease .82s both}
+@keyframes ivText{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.intro-veil{display:none}}
+@media (max-width:900px){
+  .wish-row .btn{font-size:11px!important}
+  .letter-panel .modal-head{padding-right:40px}
+  .letter-list{max-height:38dvh}
+  .letter-feature h3{font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -1474,6 +1546,7 @@ html[data-theme="light"] .stamp-tile.is-on .st-meta{color:#a83a26}
         <button id="btn-enter" class="btn btn-secondary" type="button" hidden>进入下一级</button>
         <div class="wish-row">
           <button id="btn-lantern" class="btn btn-secondary wish-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6M8.2 4.6c-1.8 2.2-2.2 5-2.2 6.6 0 2.6.7 4.6 1.4 5.8h9.2c.7-1.2 1.4-3.2 1.4-5.8 0-1.6-.4-4.4-2.2-6.6M9.6 17h4.8M12 17v3.6M12 9v5"/></svg>放孔明灯</button>
+          <button id="btn-letterbox" class="btn btn-secondary wish-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>匿名信箱</button>
           <button id="btn-fortune" class="btn btn-secondary wish-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8l1 3H7zM7.5 6.5h9V19a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 19zM10 10h4M10 13h4"/></svg>摇新年签</button>
         </div>
       </div>
@@ -1512,6 +1585,8 @@ html[data-theme="light"] .stamp-tile.is-on .st-meta{color:#a83a26}
   </nav>
 </div>
 
+<div id="intro-veil" class="intro-veil" aria-hidden="true"><div class="iv-stars"></div><div class="iv-ring"></div><div class="iv-year">2027</div><div class="iv-title">跨年地图</div><div class="iv-sub">零点 · 烟花 · 灯火与星河</div></div>
+
 <div id="zero-banner" class="zero-banner" hidden aria-hidden="true"><div class="zb-year">2027</div><div class="zb-title">新年快乐</div><div class="zb-sub">零点已到 · 愿你所念皆如愿</div></div>
 
 <div id="location-modal" class="modal" hidden><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="location-title"><div class="modal-head"><div><h2 id="location-title">选一个地点</h2><p>先选到区县，街道和村可以进去后再慢慢选。</p></div><button id="location-close" class="modal-close" type="button" aria-label="关闭">×</button></div><div class="location-selects"><label>省份<select id="lp-province" class="form-select"></select></label><label>城市<select id="lp-city" class="form-select"></select></label><label>区县<select id="lp-district" class="form-select"></select></label></div><p class="location-help">确认后地图会到这里。想精确到街道、村或社区，再点一下区县就行。</p><div class="modal-actions"><button id="lp-clear" class="btn btn-quiet" type="button">清除地点</button><button id="lp-cancel" class="btn btn-secondary" type="button">关闭</button><button id="lp-confirm" class="btn btn-primary" type="button">就选这里</button></div></section></div>
@@ -1527,6 +1602,8 @@ html[data-theme="light"] .stamp-tile.is-on .st-meta{color:#a83a26}
 <div id="fortune-modal" class="modal" hidden><section class="modal-panel fortune-panel" role="dialog" aria-modal="true" aria-labelledby="fortune-title"><div class="modal-head"><div><h2 id="fortune-title">摇一支新年签</h2><p>古有岁首求签，讨一个新年好彩头。</p></div><button id="fortune-x" class="modal-close" type="button" aria-label="关闭" onclick="document.getElementById('fortune-close').click()">×</button></div><div id="fortune-stage" class="fortune-stage"></div><div class="modal-actions"><button id="fortune-again" class="btn btn-secondary" type="button" hidden>再摇一次</button><button id="fortune-close" class="btn btn-primary" type="button">收下这支签</button></div></section></div>
 
 <div id="stamp-modal" class="modal" hidden><section class="modal-panel stamp-panel" role="dialog" aria-modal="true" aria-labelledby="stamp-title"><div class="modal-head"><div><h2 id="stamp-title">点亮中国 · 集章册</h2><p>每到一个省份放烟花或许愿，就盖下一枚朱砂印。</p></div><button id="stamp-close" class="modal-close" type="button" aria-label="关闭">×</button></div><div id="stamp-summary" class="stamp-summary"></div><div id="stamp-grid" class="stamp-grid"></div><div class="modal-actions stamp-actions"><button id="stamp-poster-btn" class="btn btn-secondary" type="button">生成跨年海报</button><button id="stamp-go" class="btn btn-primary" type="button">继续点亮</button></div><div id="poster-wrap" class="poster-wrap" hidden><img id="poster-img" alt="我的跨年地图 2027 战绩海报"><a id="poster-download" class="btn btn-primary" download="跨年地图2027.png">保存海报</a></div></section></div>
+
+<div id="letter-modal" class="modal" hidden><section class="modal-panel letter-panel" role="dialog" aria-modal="true" aria-labelledby="letter-title"><div class="modal-head"><div><h2 id="letter-title">匿名跨年信箱</h2><p id="letter-sub">让朋友匿名写一句话，等到零点那一天再打开。</p></div><button id="letter-close" class="modal-close" type="button" aria-label="关闭">×</button></div><div id="letter-stage" class="letter-stage"></div></section></div>
 
 <div id="lightbox" class="lightbox" hidden><button id="lb-close" class="lightbox-close" type="button" aria-label="关闭照片">×</button><img id="lb-img" alt="分享照片大图"><div id="lb-cap" class="lightbox-cap"></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -4453,6 +4530,118 @@ function initV20(){
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && $('stamp-modal') && !$('stamp-modal').hidden) closeDialog('stamp-modal'); });
 }
 
+/* ===== v21 匿名跨年信箱 + 开场进场动画 ===== */
+var LETTER_KEY = 'nymap_mybox_v1', LETTER_WHEN_KEY = 'nymap_mybox_when_v1';
+var LETTER_API = 'https://kuanian-map2027.pages.dev/api/letter';
+var myBox = '';
+try{ myBox = localStorage.getItem(LETTER_KEY) || ''; }catch(e){}
+function letterReq(method, body){
+  var opts = {method:method, cache:'no-store', headers:{'content-type':'application/json'}};
+  if(body) opts.body = JSON.stringify(body);
+  return fetch(LETTER_API + (method === 'GET' ? '?box=' + encodeURIComponent(arguments[2] || '') : ''), opts).then(function(r){ return r.json(); });
+}
+function letterLink(box, when){ return location.origin + location.pathname + '?box=' + encodeURIComponent(box) + (when === 'spring' ? '&when=spring' : ''); }
+function fmtUnlock(ms){ var d = new Date(ms + 8 * 3600000); return d.getUTCFullYear() + ' 年 ' + (d.getUTCMonth() + 1) + ' 月 ' + d.getUTCDate() + ' 日 00:00（北京时间）'; }
+function letterCopy(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ toast('链接已复制，发给朋友吧'); }, function(){ toast('复制失败，请长按链接手动复制'); }); }
+  else toast('请长按链接手动复制');
+}
+function renderLetterGuest(box, when){
+  $('letter-title').textContent = '给 TA 留一句新年悄悄话';
+  $('letter-sub').textContent = '完全匿名 · TA 要等到零点才能读到';
+  var stage = $('letter-stage');
+  stage.innerHTML = '<div class="letter-from"><span>写给</span><b>那位把信箱交给你的人</b></div>'
+    + '<label class="field-label" for="letter-text">想对 TA 说的话</label><textarea id="letter-text" class="form-textarea letter-input" maxlength="140" placeholder="新的一年，愿你平安喜乐，所愿皆成真…"></textarea>'
+    + '<div class="form-row"><span class="lantern-hint">不超过 140 字 · 对方看不到你的名字和账号</span><span id="letter-count" class="char-count">0 / 140</span></div>'
+    + '<label class="field-label" for="letter-alias">署名（可不填）</label><input id="letter-alias" class="form-input" maxlength="12" placeholder="匿名朋友" autocomplete="off">'
+    + '<div class="letter-lock-note">这封信会在 <b>' + (when === 'spring' ? '2027 年 2 月 6 日（春节）零点' : '2027 年 1 月 1 日（元旦）零点') + '</b> 解封，只有 TA 能读到。</div>'
+    + '<div class="modal-actions"><button id="letter-submit" class="btn btn-primary" type="button">封存这句话</button></div>';
+  var ta = $('letter-text');
+  ta.addEventListener('input', function(){ $('letter-count').textContent = ta.value.length + ' / 140'; });
+  $('letter-submit').addEventListener('click', function(){
+    var text = ta.value.replace(/\s+/g, ' ').trim();
+    if(!text){ toast('先写下一句话再封存'); return; }
+    var btn = $('letter-submit'); btn.disabled = true; btn.textContent = '封存中…';
+    letterReq('POST', {box:box, text:text, alias:$('letter-alias').value, when:when}).then(function(d){
+      if(!d || !d.ok){ btn.disabled = false; btn.textContent = '封存这句话'; toast(d && d.error === 'full' ? '这个信箱已经装满 200 句话了' : '封存失败，请稍后再试'); return; }
+      $('letter-title').textContent = '你的话已封存';
+      $('letter-sub').textContent = '匿名 · 零点开启';
+      stage.innerHTML = '<div class="letter-sealed"><div class="ls-envelope"><div class="ls-flap"></div><div class="ls-heart">♥</div></div><h3>已经悄悄放进 TA 的信箱</h3><p>这句话会在 <b>' + fmtUnlock(d.unlockAt) + '</b> 解封。<br>到那天，TA 打开跨年地图就能读到你的祝福。</p><button id="letter-done" class="btn btn-primary" type="button">我也建一个匿名信箱</button></div>';
+      $('letter-done').addEventListener('click', function(){ enterLetterOwner(); });
+    }).catch(function(){ btn.disabled = false; btn.textContent = '封存这句话'; toast('网络不太好，稍后再试'); });
+  });
+}
+function renderLetterOwner(data, box, when){
+  data = data || {exists:false, count:0, unlocked:false, unlockAt: when === 'spring' ? Date.parse('2027-02-06T00:00:00+08:00') : Date.parse('2027-01-01T00:00:00+08:00')};
+  $('letter-title').textContent = data.unlocked ? '零点已开启 · 你的匿名信箱' : '匿名跨年信箱';
+  $('letter-sub').textContent = data.unlocked ? '这些是朋友们悄悄写给你的话' : '把链接发给朋友，他们写的话要等到零点才能被读到。';
+  var stage = $('letter-stage'), link = letterLink(box, when || data.when || 'newyear');
+  var html = '<div class="letter-linkbox"><div class="ll-label">我的匿名信箱链接</div><input id="letter-link-input" class="form-input" readonly value="' + link.replace(/"/g, '&quot;') + '"><div class="ll-btns"><button id="letter-copy" class="btn btn-secondary" type="button">复制链接</button><button id="letter-share" class="btn btn-primary" type="button">分享给朋友</button></div></div>';
+  if(data.unlocked){
+    html += '<div class="letter-list">';
+    if(data.messages && data.messages.length){
+      for(var i=0;i<data.messages.length;i++){ var m = data.messages[i]; html += '<div class="letter-card"><div class="lc-head"><b>' + String(m.alias || '匿名朋友').replace(/</g,'&lt;') + '</b><span>匿名来信</span></div><p>' + String(m.text || '').replace(/</g,'&lt;') + '</p></div>'; }
+    }else html += '<p class="letter-empty">信箱解封了，但里面还空着——下次早点把链接发给朋友吧。</p>';
+    html += '</div>';
+  }else{
+    html += '<div class="letter-sealed"><div class="ls-envelope"><div class="ls-flap"></div><div class="ls-heart">♥</div></div><h3>' + (data.count > 0 ? '已有 <b>' + data.count + '</b> 位朋友悄悄写下了心里话' : '还没有人来过，把链接发出去吧') + '</h3><p>信箱将在 <b>' + fmtUnlock(data.unlockAt) + '</b> 自动解封。<br>解封前谁（包括你）都看不到里面的内容。</p><button id="letter-refresh" class="btn btn-secondary" type="button">刷新看看</button></div>';
+  }
+  stage.innerHTML = html;
+  $('letter-copy').addEventListener('click', function(){ letterCopy(link); });
+  $('letter-share').addEventListener('click', function(){
+    if(navigator.share){ navigator.share({title:'来我的匿名跨年信箱写句话', text:'匿名写一句新年悄悄话，我零点才能读到', url:link}).catch(function(){}); }
+    else letterCopy(link);
+  });
+  var rf = $('letter-refresh'); if(rf) rf.addEventListener('click', function(){ refreshLetterOwner(); });
+}
+function refreshLetterOwner(){
+  var stage = $('letter-stage'); if(stage && stage.querySelector('.letter-sealed')) stage.insertAdjacentHTML('beforeend', '<div class="letter-loading">正在查看…</div>');
+  letterReq('GET', null, myBox).then(function(d){ var when = ''; try{ when = localStorage.getItem(LETTER_WHEN_KEY) || ''; }catch(e){} renderLetterOwner(d, myBox, when || d.when); }).catch(function(){ toast('网络不太好，稍后再试'); });
+}
+function enterLetterOwner(){
+  if(myBox){ refreshLetterOwner(); return; }
+  $('letter-title').textContent = '匿名跨年信箱';
+  $('letter-sub').textContent = '让朋友匿名给你写一句话，你可以选在元旦或春节那天再打开。';
+  $('letter-stage').innerHTML = '<div class="letter-feature"><div class="lf-icon">✉</div><h3>朋友想对你说的话，零点才揭晓</h3><p>创建专属信箱 → 把链接发给朋友 → 他们匿名写下悄悄话 → 到选定的那天零点自动解封。解封前只有「已有几个人写下」的数字，内容谁也看不到。</p></div>'
+    + '<label class="field-label" for="letter-when">选择解封的日子</label><select id="letter-when" class="form-select"><option value="newyear">2027 元旦零点（1 月 1 日 00:00）</option><option value="spring">2027 春节零点（2 月 6 日 00:00）</option></select>'
+    + '<div class="modal-actions"><button id="letter-create" class="btn btn-primary" type="button">创建我的匿名信箱</button></div>';
+  $('letter-create').addEventListener('click', function(){
+    var when = $('letter-when').value === 'spring' ? 'spring' : 'newyear';
+    var id = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    myBox = id;
+    try{ localStorage.setItem(LETTER_KEY, id); localStorage.setItem(LETTER_WHEN_KEY, when); }catch(e){}
+    renderLetterOwner(null, id, when);
+  });
+}
+function openLetterModal(){
+  var p = new URLSearchParams(location.search);
+  var box = p.get('box') || '';
+  if(box && box !== myBox){ openDialog('letter-modal', 'letter-close'); renderLetterGuest(box, p.get('when') === 'spring' ? 'spring' : 'newyear'); return; }
+  openDialog('letter-modal', 'letter-close');
+  enterLetterOwner();
+}
+function initV21(){
+  var b1 = $('btn-letterbox'); if(b1) b1.addEventListener('click', openLetterModal);
+  var c1 = $('letter-close'); if(c1) c1.addEventListener('click', function(){ closeDialog('letter-modal'); });
+  var m1 = $('letter-modal'); if(m1) m1.addEventListener('click', function(e){ if(e.target === m1) closeDialog('letter-modal'); });
+  // 朋友打开分享链接：自动弹出匿名写信页
+  var q = new URLSearchParams(location.search), box = q.get('box') || '';
+  if(/^[A-Za-z0-9_-]{4,24}$/.test(box) && box !== myBox){
+    setTimeout(function(){ openDialog('letter-modal', 'letter-close'); renderLetterGuest(box, q.get('when') === 'spring' ? 'spring' : 'newyear'); }, 900);
+  }
+  // 开场进场动画：一转、亮字、揭幕
+  var veil = $('intro-veil');
+  if(veil){
+    var seen = false; try{ seen = sessionStorage.getItem('nymap_intro_v1') === '1'; }catch(e){}
+    if(seen || (typeof REDUCED !== 'undefined' && REDUCED)){ veil.remove(); }
+    else{
+      try{ sessionStorage.setItem('nymap_intro_v1', '1'); }catch(e){}
+      setTimeout(function(){ veil.classList.add('is-out'); setTimeout(function(){ if(veil && veil.parentNode) veil.parentNode.removeChild(veil); }, 680); }, 1850);
+      veil.addEventListener('click', function(){ veil.classList.add('is-out'); });
+    }
+  }
+}
+
 function setLocSheetOpen(open){
   var app = $('app-main'); if(!app || window.innerWidth > 900) return;
   if(open){ app.classList.remove('sheet-feed'); app.classList.add('sheet-loc'); }
@@ -5439,6 +5628,7 @@ function init(){
   initV16();
   initV17();
   initV20();
+  initV21();
   updateDanmakuUI();
   updateCountdown();
   setInterval(updateCountdown, 1000);
