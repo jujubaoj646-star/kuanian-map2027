@@ -1727,6 +1727,37 @@ html[data-theme="night"] .place-meta,html[data-theme="night"] .location-note,htm
 html[data-theme="night"] .s-text{color:#fff1e4!important}
 html[data-theme="night"] .s-meta,html[data-theme="night"] .s-names{color:rgba(255,210,195,.72)!important}
 html[data-theme="night"] .intro-veil{background-color:#3a1048!important}
+
+
+/* ===== v39 马→羊节奏拉长 + 3D 强透视 + 节庆地图底色 ===== */
+.intro-veil{animation:veilOut .7s ease 4.7s forwards,ivBg 5.3s cubic-bezier(.2,.8,.2,1) both!important}
+.iv-horse{animation:ivHorse2 4.6s cubic-bezier(.2,.8,.2,1) both!important}
+.iv-sheep{animation:ivSheep2 4.6s cubic-bezier(.2,.8,.2,1) both!important}
+.iv-arrow{animation:ivArrow2 4.6s ease both!important}
+@keyframes ivHorse2{
+  0%{opacity:0;transform:translateX(-150px) scale(.68) rotate(-9deg)}
+  10%{opacity:1;transform:translateX(0) scale(1) rotate(0)}
+  18%{transform:translateY(-12px) scale(1.05) rotate(-2deg)}
+  25%{transform:translateY(0) scale(1)}
+  34%{transform:translateY(-9px) scale(1.03) rotate(2deg)}
+  42%{transform:translateY(0) scale(1)}
+  52%{opacity:1;transform:translateX(0) scale(1.04)}
+  64%{opacity:0;transform:translateX(-80px) scale(.55) rotate(-16deg)}
+  100%{opacity:0;transform:translateX(-80px) scale(.55)}
+}
+@keyframes ivSheep2{
+  0%,48%{opacity:0;transform:scale(.22) rotate(-26deg) translateY(18px)}
+  60%{opacity:1;transform:scale(1.28) rotate(6deg) translateY(-16px)}
+  68%{transform:scale(.93) rotate(-3deg) translateY(0)}
+  76%{transform:scale(1.07) rotate(2deg)}
+  84%,100%{opacity:1;transform:scale(1) rotate(0)}
+}
+@keyframes ivArrow2{0%,28%{opacity:0;transform:translateX(-10px)}42%,66%{opacity:1;transform:none}82%,100%{opacity:.3}}
+.intro-veil .iv-title{animation:ivText .8s ease 2.55s both!important}
+.intro-veil .iv-sub{animation:ivText .8s ease 2.85s both!important}
+/* 3D 模式：明显更强的立体斜视 + 底部投影光带 */
+#map-stage.view-3d{background:radial-gradient(90% 60% at 50% 68%,rgba(255,170,90,.22),transparent 70%)}
+#map-stage.view-3d .btn-3d{background:var(--grad-fire)!important;color:#2a0b18!important;box-shadow:0 0 0 3px rgba(255,190,110,.28),0 8px 22px -6px rgba(255,100,90,.8)!important}
 </style>
 </head>
 <body>
@@ -2981,21 +3012,21 @@ function hitShareMarker(sx,sy){
 /* ===== v19 苹果地图式 2D / 3D 视角（仿射斜视，可逆坐标） ===== */
 var view3D = false, VIEW3D_KEY = 'nymap_view3d_v1';
 try{ view3D = localStorage.getItem(VIEW3D_KEY) === '1'; }catch(e){}
-var V3_CY = 0.52, V3_SX = -0.10, V3_SY = 0.84;
+var V3_CY = 0.50, V3_A = 1.04, V3_B = -0.06, V3_C = -0.18, V3_D = 0.72;
 function clientToCanvas(clientX, clientY){
   var r = canvas.getBoundingClientRect();
   var sx = clientX - r.left, sy = clientY - r.top;
   if(!view3D) return [sx, sy];
   var cx = W / 2, cy = H * V3_CY;
-  var ly = cy + (sy - cy) / V3_SY;
-  var lx = cx + (sx - cx) - V3_SX * (ly - cy);
-  return [lx, ly];
+  var dx = sx - cx, dy = sy - cy;
+  var det = V3_A * V3_D - V3_B * V3_C;
+  return [cx + (V3_D * dx - V3_C * dy) / det, cy + (-V3_B * dx + V3_A * dy) / det];
 }
 function toggleView3D(force){
   view3D = (typeof force === 'boolean') ? force : !view3D;
   try{ localStorage.setItem(VIEW3D_KEY, view3D ? '1' : '0'); }catch(e){}
   var stage = $('map-stage'); if(stage) stage.classList.toggle('view-3d', view3D);
-  var b = $('btn-3d'); if(b){ b.classList.toggle('is-3d-on', view3D); b.setAttribute('aria-pressed', view3D ? 'true' : 'false'); b.title = view3D ? '切回 2D 平面视角' : '切换到 3D 立体视角'; }
+  var b = $('btn-3d'); if(b){ b.classList.toggle('is-3d-on', view3D); b.setAttribute('aria-pressed', view3D ? 'true' : 'false'); b.title = view3D ? '切回 2D 平面视角' : '切换到 3D 立体视角'; var sp = b.querySelector('span'); if(sp) sp.textContent = view3D ? '2D' : '3D'; }
   if(typeof draw === 'function'){ try{ draw(performance.now()); }catch(e){} }
   return view3D;
 }
@@ -3010,7 +3041,7 @@ function drawMap(ts){
   ctx.save();
   if(view3D){
     var vcx = W / 2, vcy = H * V3_CY;
-    ctx.translate(vcx, vcy); ctx.transform(1, 0, V3_SX, V3_SY, 0, 0); ctx.translate(-vcx, -vcy);
+    ctx.translate(vcx, vcy); ctx.transform(V3_A, V3_B, V3_C, V3_D, 0, 0); ctx.translate(-vcx, -vcy);
   }
   ctx.beginPath();
   ctx.rect(clipIns.left, clipTop, Math.max(10, W - clipIns.left - clipIns.right), Math.max(10, clipBottom - clipTop));
@@ -4921,7 +4952,7 @@ function initV21(){
     if(seen || (typeof REDUCED !== 'undefined' && REDUCED)){ veil.remove(); }
     else{
       try{ sessionStorage.setItem('nymap_intro_v1', '1'); }catch(e){}
-      setTimeout(function(){ veil.classList.add('is-out'); setTimeout(function(){ if(veil && veil.parentNode) veil.parentNode.removeChild(veil); }, 680); }, 2620);
+      setTimeout(function(){ veil.classList.add('is-out'); setTimeout(function(){ if(veil && veil.parentNode) veil.parentNode.removeChild(veil); }, 680); }, 4700);
       veil.addEventListener('click', function(){ veil.classList.add('is-out'); });
     }
   }
@@ -5016,6 +5047,19 @@ function updateFestivalSky(force){
   if(!force && key === _lastFestKey) return;
   _lastFestKey = key;
   if(typeof NIGHT_P === 'object' && NIGHT_P && NIGHT_P.skyStops){
+    /* v39 地图也喜庆起来：暖酒红版图 + 金边 + 珊瑚网格，不再深蓝 */
+    NIGHT_P.landTop = '#8a215c'; NIGHT_P.landMid = '#62164f'; NIGHT_P.landBot = '#451044';
+    NIGHT_P.landGlow = 'rgba(255,96,110,.55)'; NIGHT_P.landGlowBase = '#5a1648';
+    NIGHT_P.dim = '#4a1248'; NIGHT_P.dimHeat = '#74205a'; NIGHT_P.dimStroke = 'rgba(255,200,150,.34)';
+    NIGHT_P.litBorder = 'rgba(255,220,160,.62)'; NIGHT_P.landBorder = 'rgba(255,190,150,.5)';
+    NIGHT_P.hoverFill = 'rgba(255,170,120,.32)'; NIGHT_P.hoverStroke = '#fff0cc';
+    NIGHT_P.sel = ['rgba(255,178,96,.58)','rgba(255,102,118,.45)','rgba(255,196,120,.36)'];
+    NIGHT_P.selStroke = '#fff1c4'; NIGHT_P.selGlow = 'rgba(255,150,100,.75)';
+    NIGHT_P.lineStroke = 'rgba(255,190,150,.34)'; NIGHT_P.gridLine = 'rgba(255,200,180,.075)'; NIGHT_P.gridText = 'rgba(255,224,198,.42)';
+    NIGHT_P.heat = ['#6a1c55','#a02a58','#d8445a'];
+    NIGHT_P.labelSel = '#fff8e8'; NIGHT_P.labelHov = '#ffffff'; NIGHT_P.labelData = 'rgba(255,246,232,.98)'; NIGHT_P.labelBig = 'rgba(255,236,214,.94)'; NIGHT_P.labelSmall = 'rgba(255,220,198,.82)'; NIGHT_P.labelShadow = 'rgba(46,8,32,.92)'; NIGHT_P.labelSelShadow = 'rgba(30,4,22,.85)';
+    NIGHT_P.neb = [['rgba(255,120,150,.24)','rgba(255,120,150,0)'],['rgba(255,170,90,.14)','rgba(255,170,90,0)'],['rgba(255,90,120,.14)','rgba(255,90,120,0)'],['rgba(255,200,130,.09)','rgba(255,200,130,0)']];
+    NIGHT_P.horizon1 = 'rgba(255,150,90,.12)';
     NIGHT_P.skyStops = [[0, cols[0]],[.42, cols[1]],[.78, cols[2]],[1, cols[3]]];
     if(THEME === 'night' && typeof skyKey !== 'undefined'){ try{ skyKey = ''; }catch(e){} }
   }
