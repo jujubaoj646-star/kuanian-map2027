@@ -1758,6 +1758,31 @@ html[data-theme="night"] .intro-veil{background-color:#3a1048!important}
 /* 3D 模式：明显更强的立体斜视 + 底部投影光带 */
 #map-stage.view-3d{background:radial-gradient(90% 60% at 50% 68%,rgba(255,170,90,.22),transparent 70%)}
 #map-stage.view-3d .btn-3d{background:var(--grad-fire)!important;color:#2a0b18!important;box-shadow:0 0 0 3px rgba(255,190,110,.28),0 8px 22px -6px rgba(255,100,90,.8)!important}
+
+
+/* ===== v43 地图为绝对主角：窄侧栏 + 小标题 + 朱砂金地图 ===== */
+@media (min-width:901px){
+  #location-panel{width:236px!important;padding:16px 16px 16px!important;gap:9px!important;background:linear-gradient(168deg,rgba(110,24,56,.72),rgba(72,12,40,.76))!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  #feed-panel{width:278px!important;background:linear-gradient(168deg,rgba(110,24,56,.68),rgba(72,12,40,.74))!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  .place-name[data-size="xl"]{font-size:24px!important}
+  .place-name[data-size="lg"]{font-size:22px!important}
+  .place-name[data-size="md"]{font-size:19px!important}
+  .place-meta{font-size:11px!important;line-height:1.5!important}
+  .culture-card{display:none!important}
+  .stamp-chip{padding:6px 9px!important}
+  .stamp-chip b{font-size:11.5px!important}
+  .place-stats{padding:6px 0!important}
+  .stat-value{font-size:22px!important}
+  .stat-label{font-size:10px!important}
+  #btn-fire{min-height:42px!important;font-size:13px!important}
+  .wish-row{grid-template-columns:repeat(3,1fr)!important}
+  .wish-row .btn{min-height:36px!important;font-size:10.5px!important}
+  .wish-row .btn svg{width:12px!important;height:12px!important}
+  .location-note{display:none!important}
+  .preview-button{min-height:36px!important;font-size:11px!important}
+  .feed-title-row h2{font-size:19px!important}
+  .feed-head{padding:16px 16px 6px!important}
+}
 </style>
 </head>
 <body>
@@ -2201,8 +2226,8 @@ function fitBBox(b, pad, instant){
   var k = Math.min(availW / bw, availH / bh);
   if(state.path && state.path.length === 1 && !state.selected){ k *= 1.02; }
   // v24 手机竖屏构图：放大地图，让版图撑满视野（可拖动查看两侧）
-  if(window.innerWidth <= 900 && state.path && state.path.length === 1 && !state.selected){ k *= 1.32; }
-  if(window.innerWidth > 900 && state.path && state.path.length === 1 && !state.selected){ k *= 1.16; }
+  if(window.innerWidth <= 900 && state.path && state.path.length === 1 && !state.selected){ k *= 1.58; }
+  if(window.innerWidth > 900 && state.path && state.path.length === 1 && !state.selected){ k *= 1.28; }
   k = Math.max(60, Math.min(k, 600000));
   var offsetX = (ins.left - ins.right) / 2;
   var offsetY = (ins.top - ins.bottom) / 2;
@@ -5120,9 +5145,10 @@ function updateFestivalSky(force){
   _lastFestKey = key;
   if(typeof NIGHT_P === 'object' && NIGHT_P && NIGHT_P.skyStops){
     /* v39 地图也喜庆起来：暖酒红版图 + 金边 + 珊瑚网格，不再深蓝 */
-    NIGHT_P.landTop = '#8a215c'; NIGHT_P.landMid = '#62164f'; NIGHT_P.landBot = '#451044';
-    NIGHT_P.landGlow = 'rgba(255,96,110,.55)'; NIGHT_P.landGlowBase = '#5a1648';
-    NIGHT_P.dim = '#4a1248'; NIGHT_P.dimHeat = '#74205a'; NIGHT_P.dimStroke = 'rgba(255,200,150,.34)';
+    NIGHT_P.landTop = '#b92c47'; NIGHT_P.landMid = '#8f1c3c'; NIGHT_P.landBot = '#6a1232';
+    NIGHT_P.landGlow = 'rgba(255,150,90,.75)'; NIGHT_P.landGlowBase = '#8f1c3c';
+    NIGHT_P.dim = '#6f1638'; NIGHT_P.dimHeat = '#b8284a'; NIGHT_P.dimStroke = 'rgba(255,214,150,.48)';
+    NIGHT_P.auxFill = 'rgba(160,50,80,.32)'; NIGHT_P.auxStroke = 'rgba(255,204,140,.35)';
     NIGHT_P.litBorder = 'rgba(255,220,160,.62)'; NIGHT_P.landBorder = 'rgba(255,190,150,.5)';
     NIGHT_P.hoverFill = 'rgba(255,170,120,.32)'; NIGHT_P.hoverStroke = '#fff0cc';
     NIGHT_P.sel = ['rgba(255,178,96,.58)','rgba(255,102,118,.45)','rgba(255,196,120,.36)'];
