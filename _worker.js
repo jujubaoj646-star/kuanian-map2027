@@ -217,10 +217,7 @@ export default {
           const cache = caches.default;
           if (ctx && ctx.waitUntil) ctx.waitUntil(cache.delete(cacheReqKey(scope)).catch(() => {}));
         } catch (e) {}
-        if (Math.random() < 0.01) {
-          const cleanup = env.DB_CHEERS.prepare(CLEAN_SQL).bind(scope, now - 7 * 86400000).run().catch(() => {});
-          if (ctx && ctx.waitUntil) ctx.waitUntil(cleanup);
-        }
+        // Old-row cleanup is done by scheduled daily cron at Beijing 14:00 (off-peak), never on hot POST path.
         return jsonResp({ ok: true, ts: now, room: roomRaw || undefined }, 200, { 'cache-control': 'no-store' });
       }
       return jsonResp({ ok: false, error: 'method' }, 405);
