@@ -3039,28 +3039,62 @@ function hitShareMarker(sx,sy){
 }
 
 /* ===== v19 苹果地图式 2D / 3D 视角（仿射斜视，可逆坐标） ===== */
-var view3D = false, VIEW3D_KEY = 'nymap_view3d_v1';
+var view3D = false, VIEW3D_KEY = 'nymap_view3d_v1', v3Amt = 0;
 try{ view3D = localStorage.getItem(VIEW3D_KEY) === '1'; }catch(e){}
 var V3_CY = 0.50, V3_A = 1.04, V3_B = -0.06, V3_C = -0.18, V3_D = 0.72;
 function clientToCanvas(clientX, clientY){
   var r = canvas.getBoundingClientRect();
   var sx = clientX - r.left, sy = clientY - r.top;
-  if(!view3D) return [sx, sy];
+  var m = view3DM();
+  if(m <= 0.001) return [sx, sy];
   var cx = W / 2, cy = H * V3_CY;
   var dx = sx - cx, dy = sy - cy;
-  var det = V3_A * V3_D - V3_B * V3_C;
-  return [cx + (V3_D * dx - V3_C * dy) / det, cy + (-V3_B * dx + V3_A * dy) / det];
+  var a = mA(), b = mB(), c = mC(), d = mD();
+  var det = a * d - b * c;
+  return [cx + (d * dx - c * dy) / det, cy + (-b * dx + a * dy) / det];
 }
 function toggleView3D(force){
   view3D = (typeof force === 'boolean') ? force : !view3D;
   try{ localStorage.setItem(VIEW3D_KEY, view3D ? '1' : '0'); }catch(e){}
   var stage = $('map-stage'); if(stage) stage.classList.toggle('view-3d', view3D);
   var b = $('btn-3d'); if(b){ b.classList.toggle('is-3d-on', view3D); b.setAttribute('aria-pressed', view3D ? 'true' : 'false'); b.title = view3D ? '切回 2D 平面视角' : '切换到 3D 立体视角'; var sp = b.querySelector('span'); if(sp) sp.textContent = view3D ? '2D' : '3D'; }
-  if(typeof draw === 'function'){ try{ draw(performance.now()); }catch(e){} }
+
   return view3D;
 }
 
+/* v42 真 3D 侧壁挤出：多层向下偏移的金酒红侧壁，版图有厚度 */
+function drawExtrusion(){
+  var m = v3Amt; if(m <= 0.004) return;
+  var feats = state.features || [], i, f;
+  ctx.save();
+  for(var layer=1; layer<=14; layer++){
+    var depth = layer * 1.55;
+    var yOff = depth * m;
+    ctx.save();
+    var vcx = W / 2, vcy = H * V3_CY;
+    ctx.translate(vcx, vcy + yOff); ctx.transform(mA(), mB(), mC(), mD(), 0, 0); ctx.translate(-vcx, -vcy);
+    if(layer === 14){
+      ctx.shadowColor = 'rgba(30,2,22,.55)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 10;
+    }
+    ctx.beginPath();
+    for(i=0;i<feats.length;i++){ f = feats[i]; if(!isRegion(f) || !f._lines || !f._lines.length) continue; traceFeature(f); }
+    var t = layer / 14;
+    ctx.fillStyle = 'rgb(' + Math.round(58 - t*26) + ',' + Math.round(10 - t*6) + ',' + Math.round(44 - t*18) + ')';
+    ctx.fill();
+    if(layer === 14){ ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(255,170,120,.32)'; ctx.stroke(); }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function mA(){ return 1 + (V3_A - 1) * v3Amt; }
+function mB(){ return V3_B * v3Amt; }
+function mC(){ return V3_C * v3Amt; }
+function mD(){ return 1 + (V3_D - 1) * v3Amt; }
+function view3DM(){ return v3Amt; }
+
 function drawMap(ts){
+  if(v3Amt > 0.004) drawExtrusion();
   drawBg(ts);
   var T = TP();
 
@@ -3068,9 +3102,9 @@ function drawMap(ts){
   var clipIns = mapSafeInsets(20);
   var clipTop = clipIns.top - 8, clipBottom = H - 6;
   ctx.save();
-  if(view3D){
+  if(v3Amt > 0.001){
     var vcx = W / 2, vcy = H * V3_CY;
-    ctx.translate(vcx, vcy); ctx.transform(V3_A, V3_B, V3_C, V3_D, 0, 0); ctx.translate(-vcx, -vcy);
+    ctx.translate(vcx, vcy); ctx.transform(mA(), mB(), mC(), mD(), 0, 0); ctx.translate(-vcx, -vcy);
   }
   ctx.beginPath();
   ctx.rect(clipIns.left, clipTop, Math.max(10, W - clipIns.left - clipIns.right), Math.max(10, clipBottom - clipTop));
@@ -6042,6 +6076,8 @@ function renderDataBadge(){
 /* ===== 主循环 ===== */
 function loop(ts){
   if(document.hidden){ requestAnimationFrame(loop); return; }
+  var v3t = view3D ? 1 : 0;
+  if(Math.abs(v3t - v3Amt) > 0.0005) v3Amt += (v3t - v3Amt) * 0.13; else v3Amt = v3t;
   checkZeroMoment();
   if(show.active) showTick();
   clampCamGoal();
