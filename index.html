@@ -5611,7 +5611,7 @@ function initV20(){
 
 /* ===== v21 匿名跨年信箱 + 开场进场动画 ===== */
 var LETTER_KEY = 'nymap_mybox_v1', LETTER_WHEN_KEY = 'nymap_mybox_when_v1';
-var LETTER_API = 'https://kuanian-map2027.pages.dev/api/letter';
+var LETTER_API = (/^https?:$/.test(location.protocol) && (/\.abrdns\.com$/.test(location.hostname) || /\.pages\.dev$/.test(location.hostname))) ? (location.origin + '/api/letter') : 'https://kuanian-map2027.pages.dev/api/letter';
 var myBox = '';
 try{ myBox = localStorage.getItem(LETTER_KEY) || ''; }catch(e){}
 function letterReq(method, body){
@@ -5642,7 +5642,7 @@ function renderLetterGuest(box, when){
     if(!text){ toast('先写下一句话再封存'); return; }
     var btn = $('letter-submit'); btn.disabled = true; btn.textContent = '封存中…';
     letterReq('POST', {box:box, text:text, alias:$('letter-alias').value, when:when}).then(function(d){
-      if(!d || !d.ok){ btn.disabled = false; btn.textContent = '封存这句话'; toast(d && d.error === 'full' ? '这个信箱已经装满 200 句话了' : '封存失败，请稍后再试'); return; }
+      if(!d || !d.ok){ btn.disabled = false; btn.textContent = '封存这句话'; toast(d && d.error === 'full' ? '这个信箱已经装满 200 句话了' : (typeof v46SecErrText === 'function' ? v46SecErrText(d.error, '封存') : '封存失败，请稍后再试')); return; }
       $('letter-title').textContent = '你的话已封存';
       $('letter-sub').textContent = '匿名 · 零点开启';
       stage.innerHTML = '<div class="letter-sealed"><div class="ls-envelope"><div class="ls-flap"></div><div class="ls-heart">♥</div></div><h3>已经悄悄放进 TA 的信箱</h3><p>这句话会在 <b>' + fmtUnlock(d.unlockAt) + '</b> 解封。<br>到那天，TA 打开跨年地图就能读到你的祝福。</p><button id="letter-done" class="btn btn-primary" type="button">我也建一个匿名信箱</button></div>';
@@ -5660,7 +5660,7 @@ function renderLetterOwner(data, box, when){
   if(data.unlocked){
     html += '<div class="letter-list">';
     if(data.messages && data.messages.length){
-      for(var i=0;i<data.messages.length;i++){ var m = data.messages[i]; html += '<div class="letter-card"><div class="lc-head"><b>' + String(m.alias || '匿名朋友').replace(/</g,'&lt;') + '</b><span>匿名来信</span></div><p>' + String(m.text || '').replace(/</g,'&lt;') + '</p></div>'; }
+      for(var i=0;i<data.messages.length;i++){ var m = data.messages[i]; html += '<div class="letter-card"><div class="lc-head"><b>' + v46Esc(m.alias || '匿名朋友') + '</b><span>匿名来信</span></div><p>' + v46Esc(m.text || '') + '</p></div>'; }
     }else html += '<p class="letter-empty">信箱解封了，但里面还空着——下次早点把链接发给朋友吧。</p>';
     html += '</div>';
   }else{
@@ -5904,7 +5904,7 @@ function renderCheerWall(){
   for(var i=0;i<items.length;i++){
     var c = items[i];
     var d = new Date(c.ts + 8*3600000), hm = String(d.getUTCHours()).padStart(2,'0') + ':' + String(d.getUTCMinutes()).padStart(2,'0');
-    html += '<div class="cw-item"><div class="cw-top"><b>' + String(c.name || '匿名').replace(/</g,'&lt;') + '</b><span>' + hm + '</span></div><p>' + String(c.text || '').replace(/</g,'&lt;') + '</p></div>';
+    html += '<div class="cw-item"><div class="cw-top"><b>' + v46Esc(c.name || '匿名') + '</b><span>' + hm + '</span></div><p>' + v46Esc(c.text || '') + '</p></div>';
   }
   list.innerHTML = html;
 }
@@ -8558,6 +8558,21 @@ function fetchCheers(force){
     return true;
   }).catch(function(){ _v46LobbyGap = Math.min(90000, Math.round(_v46LobbyGap * 1.5)); return false; });
 }
+function v46SecErrText(code, scene){
+  var m = {
+    rate_limited: '发得太快啦，喝口水歇 10 秒再发吧',
+    word: '这句里有些词不太适合新年公屏，换句吉祥话吧',
+    link: '为了防骗防广告，这里不能发链接哦',
+    contact: '为保护隐私安全，这里不展示手机号或联系方式哦',
+    readonly: '云端正在限流保护，你的心意已先在本地点亮',
+    d1_busy: '云端有点挤，你的心意先在本机绽放啦',
+    kv_busy: '信箱有点忙，请过一会儿再试',
+    empty: '先写下一句话再放飞吧',
+    too_large: '内容太长啦，精简一点再发',
+    content_type: '请求格式不正确'
+  };
+  return m[code] || (scene === '封存' ? '封存失败，请稍后再试' : '云端暂时拥挤，烟花已在本机绽放');
+}
 function sendCheer(){
   var txtEl = $('cheer-input'), nameEl = $('cheer-name');
   var text = txtEl ? txtEl.value.replace(/\s+/g,' ').trim() : '';
@@ -8576,7 +8591,7 @@ function sendCheer(){
   v46RoomPost('', {text:text, name:name || '同路人', code:code, color:col}).then(function(d){
     if(d && d.ok){ setTimeout(function(){ fetchCheers(true); }, 900); }
     else toast('祝福已在本机点亮，公屏同步稍后重试');
-  }).catch(function(){ toast('公屏同步暂时不可用，本机已点亮'); });
+  }).catch(function(err){ toast('烟花已在本机绽放 · ' + v46SecErrText(err && err.message, '公屏')); });
 }
 
 /* ---- 长按蓄力烟花（捕获阶段拦截松手与尾随 click，绝不干扰测试的正常点击下钻） ---- */
@@ -8893,9 +8908,9 @@ function initV46(){
       explode(W*(0.3 + Math.random()*0.4), H*0.28, col, 3);
       v46PollRoom();
       toast('你的烟花祝福已发往房间 ' + v46Room.code);
-    }).catch(function(){
+    }).catch(function(err){
       explode(W*0.5, H*0.28, col, 2);
-      toast('云端房间暂时未连通，已在本地为你绽放');
+      toast('烟花已在本地绽放 · ' + v46SecErrText(err && err.message, '房间'));
     });
   };
   if($('room-send')) $('room-send').addEventListener('click', roomSendFn);
