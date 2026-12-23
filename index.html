@@ -1807,6 +1807,130 @@ html[data-theme="light"] .name-presets button{color:#9a3a22;background:rgba(255,
 html[data-theme="light"] .cw-item{background:rgba(255,255,255,.75);border-color:rgba(210,130,80,.24)}
 html[data-theme="light"] .cw-item p{color:#3a1c2c}
 html[data-theme="light"] .cw-top b{color:#a23222}
+
+
+/* ===== v45 地图绝对主角与悬浮控制岛 ===== */
+.map-dock{position:absolute;z-index:9;left:50%;transform:translateX(-50%);top:14px;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:linear-gradient(160deg,rgba(96,20,64,.72),rgba(58,10,44,.78));border:1px solid rgba(255,204,140,.36);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 16px 40px -14px rgba(40,4,24,.65),inset 0 1px 0 rgba(255,236,200,.2);transition:top .3s ease}
+.dock-btn{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.04em;color:#ffe9cf;transition:all .2s;white-space:nowrap}
+.dock-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.dock-btn .sp-star{color:#ffb36b;font-size:14px}
+.dock-btn:hover{background:rgba(255,200,140,.16);color:#fff}
+.dock-btn.dock-fire{background:linear-gradient(120deg,#ffb347,#ff5e62,#e01e5a);color:#2a0715;font-weight:700;box-shadow:0 8px 20px -8px rgba(255,110,90,.7)}
+.dock-btn.dock-fire .sp-star{color:#2a0715}
+.dock-btn.is-on{background:rgba(255,200,140,.25);color:#fff}
+#dock-loc-name{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-theme="light"] .map-dock{background:rgba(255,250,242,.9);border-color:rgba(214,140,80,.36);box-shadow:0 14px 32px -16px rgba(140,70,30,.4)}
+html[data-theme="light"] .dock-btn{color:#5a2436}
+html[data-theme="light"] .dock-btn.dock-fire{color:#2a0715}
+html[data-theme="light"] .dock-btn:hover{background:rgba(255,170,100,.2)}
+
+/* 省情浮卡 & 经纬度 HUD */
+.hover-card{position:absolute;z-index:14;pointer-events:none;padding:10px 13px;border-radius:16px;max-width:268px;background:linear-gradient(160deg,rgba(84,18,58,.94),rgba(48,8,38,.96));border:1px solid rgba(255,204,140,.45);box-shadow:0 20px 44px -14px rgba(30,4,20,.7),inset 0 1px 0 rgba(255,236,200,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hc-title{font-family:var(--font-dis);font-size:17px;font-weight:700;color:#ffe8c6;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.hc-title span{font-family:var(--font-ui);font-size:10px;font-weight:400;color:rgba(255,210,170,.68)}
+.hc-stats{margin-top:5px;font-size:11.5px;color:#ffe3c4}
+.hc-stats b{color:#ffc275;font-family:var(--font-num);font-size:14px}
+.hc-stats i{font-style:normal;color:rgba(255,210,170,.4);margin:0 3px}
+.hc-culture{margin-top:4px;font-size:11px;color:rgba(255,204,170,.82);line-height:1.5}
+.coord-hud{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:6;font-family:var(--font-num);font-size:10.5px;letter-spacing:.06em;color:rgba(255,230,200,.72);text-shadow:0 1px 8px rgba(60,10,30,.8);pointer-events:none;white-space:nowrap}
+
+/* 沉浸布局：默认只留地图和控制岛 */
+@media (min-width:901px){
+  #app-main .map-top{left:24px;right:24px;top:14px;justify-content:space-between}
+  #app-main .map-top .crumb{position:absolute;left:0;top:56px;background:rgba(96,20,64,.62)!important}
+  #app-main.immersive-on #location-panel,#app-main.loc-open:not(.immersive-on) #location-panel{}
+  #app-main.immersive-on #location-panel{opacity:0!important;transform:translateX(-36px) scale(.96)!important;pointer-events:none!important;visibility:hidden}
+  #app-main:not(.loc-open):not(.immersive-on) #location-panel{display:none}
+  /* 非沉浸态把左栏停靠为浮动卡片，只有 .loc-open 或显式打开时显示 */
+  #location-panel{transition:opacity .3s ease,transform .36s cubic-bezier(.2,.8,.2,1)}
+  #app-main:not(.loc-open) #location-panel{opacity:0!important;transform:translateX(-40px)!important;pointer-events:none!important;visibility:hidden!important}
+  #app-main.loc-open #location-panel{opacity:1!important;transform:none!important;pointer-events:auto!important;visibility:visible!important}
+  #app-main.immersive-on #feed-panel{opacity:0;transform:translateX(calc(100% + 40px))!important;pointer-events:none!important;visibility:hidden}
+  #app-main.feed-open-mode #feed-panel{opacity:1!important;transform:none!important;pointer-events:auto!important;visibility:visible!important}
+  #app-main.immersive-on .map-dock,#app-main.loc-open .map-dock,#app-main.feed-open-mode .map-dock{top:14px}
+  #app-main.immersive-on .map-top .map-tools{margin-left:auto}
+  /* 地图安全区：沉浸时只留窄边 */
+  #app-main.immersive-on .map-legend{left:24px;bottom:22px}
+  #app-main.immersive-on .data-badge{left:24px;bottom:44px}
+  #app-main.immersive-on .map-dock{box-shadow:0 18px 46px -12px rgba(40,4,24,.8),0 0 0 4px rgba(255,180,110,.12)}
+}
+/* zen 模式全部收起 */
+#app-main.zen-mode .topbar,#app-main.zen-mode #location-panel,#app-main.zen-mode #feed-panel,#app-main.zen-mode .map-top,#app-main.zen-mode .map-legend,#app-main.zen-mode .data-badge,#app-main.zen-mode .map-note,#app-main.zen-mode .map-note-toggle,#app-main.zen-mode .coord-hud{opacity:0!important;pointer-events:none!important;visibility:hidden!important}
+#app-main.zen-mode .map-dock{opacity:.9}
+#topbar-root,.topbar{transition:opacity .3s ease}
+body:has(#app-main.zen-mode) .topbar{opacity:0!important;pointer-events:none!important;transform:translateY(-16px)}
+@media (max-width:900px){
+  .map-dock{top:auto!important;bottom:82px;left:auto;right:10px;transform:none;flex-direction:column;padding:5px;border-radius:22px;gap:4px}
+  .dock-btn{width:42px;height:40px;padding:0;justify-content:center;font-size:10px;flex-direction:column;gap:0;line-height:1.05}
+  .dock-btn svg,.dock-btn .sp-star{display:none}
+  #dock-loc-name{display:none}
+  #dock-loc::after{content:"地点";font-size:11px}
+  #dock-fire::after{content:"烟花";font-size:11px}
+  #dock-lantern::after{content:"灯";font-size:11px}
+  .coord-hud{display:none}
+  .hover-card{display:none}
+}
+
+
+/* v45.1 控制岛与 HUD 修正 */
+#map-stage > .map-dock{position:absolute;top:16px;left:50%;transform:translateX(-50%);display:flex}
+.coord-hud{bottom:12px;padding:5px 14px;border-radius:999px;background:rgba(70,12,46,.55);border:1px solid rgba(255,204,140,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#ffe6c8}
+@media (min-width:901px){
+  #app-main .map-top .map-tools{margin-left:0;position:absolute;right:0;top:0}
+  #app-main .map-top .crumb{top:0;left:0}
+  #app-main.immersive-on .map-dock,#app-main.loc-open .map-dock,#app-main.feed-open-mode .map-dock{top:16px}
+}
+@media (max-width:900px){
+  #map-stage > .map-dock{top:auto!important;bottom:80px;right:10px;left:auto;display:flex}
+}
+
+
+/* v45.2 层级修正：地图控制岛与工具条在地图之上 */
+.map-top{z-index:12!important;height:auto!important;min-height:52px}
+.map-dock{z-index:12!important}
+@media (min-width:901px){
+  #app-main .map-top .crumb{position:relative;top:auto;left:auto}
+  #app-main .map-top .map-tools{position:relative;right:auto;top:auto;margin-left:auto}
+  #map-stage > .map-dock{top:16px}
+}
+
+
+/* v45.3 顶部控制岛钉在顶栏下方 */
+@media (min-width:901px){
+  .map-top{position:fixed!important;top:84px!important;left:24px!important;right:24px!important;width:auto!important;height:52px!important;z-index:35!important;pointer-events:none}
+  .map-top .map-tools,.map-top .crumb,.map-top .map-tools *{pointer-events:auto}
+  #map-stage > .map-dock,.map-dock{position:fixed!important;top:86px!important;left:50%!important;transform:translateX(-50%)!important;z-index:36!important;pointer-events:auto}
+  #app-main.loc-open .map-dock,#app-main.immersive-on .map-dock,#app-main.feed-open-mode .map-dock{top:86px!important}
+}
+@media (max-width:900px){
+  .map-top{pointer-events:auto}
+  #map-stage > .map-dock{position:absolute!important;top:auto!important;bottom:80px!important;left:auto!important;right:10px!important;transform:none!important}
+}
+
+
+/* v45.4 保留触发按钮焦点可达 + 杜绝横向溢出 */
+#app{overflow:hidden}
+@media (min-width:901px){
+  #app-main.immersive-on #location-panel,#app-main:not(.loc-open) #location-panel{visibility:visible!important}
+  #app-main.immersive-on #feed-panel,#app-main:not(.feed-open-mode):not(.loc-open) #feed-panel{visibility:visible!important}
+}
+
+/* v45.5 面板显示只看 loc-open / feed-collapsed */
+@media (min-width:901px){
+  #app-main:not(.loc-open) #location-panel{opacity:0!important;transform:translateX(-40px)!important;pointer-events:none!important;visibility:visible!important}
+  #app-main.loc-open #location-panel{opacity:1!important;transform:none!important;pointer-events:auto!important;visibility:visible!important}
+  #app-main.feed-collapsed #feed-panel{opacity:0;transform:translateX(calc(100% + 40px))!important;pointer-events:none!important;visibility:visible}
+  #app-main:not(.feed-collapsed) #feed-panel{opacity:1!important;transform:none!important;pointer-events:auto!important;visibility:visible}
+}
+
+@media (min-width:901px){
+  #app-main.feed-collapsed #location-panel,#app-main.immersive-on:not(.loc-open) #location-panel{opacity:0!important;transform:translateX(-40px)!important;pointer-events:none!important}
+  #app-main:not(.feed-collapsed):not(.immersive-on) #location-panel,#app-main.loc-open #location-panel{opacity:1!important;transform:none!important;pointer-events:auto!important}
+  #app-main.feed-collapsed #feed-panel{opacity:0;transform:translateX(calc(100% + 40px))!important;pointer-events:none!important}
+  #app-main:not(.feed-collapsed) #feed-panel{opacity:1!important;transform:none!important;pointer-events:auto!important}
+}
+
+@media (min-width:901px){ #app-main.immersive-on:not(.feed-open-mode) #feed-panel{opacity:0;transform:translateX(calc(100% + 40px))!important;pointer-events:none} }
 </style>
 </head>
 <body>
@@ -1850,7 +1974,14 @@ html[data-theme="light"] .cw-top b{color:#a23222}
           <button id="btn-3d" class="map-btn btn-3d" type="button" aria-label="切换 2D 与 3D 视角" aria-pressed="false" title="切换到 3D 立体视角"><span>3D</span></button>
         </div>
       </div>
+      <div id="hover-card" class="hover-card" hidden></div><div id="coord-hud" class="coord-hud">点击地图放烟花 · 双击放大 · Shift 连放</div>
       <div id="map-note" class="map-note"><span id="map-note-text"></span><button id="map-note-close" class="map-note-close" type="button" aria-label="关闭说明">×</button></div>
+            <div id="map-dock" class="map-dock">
+        <button id="dock-loc" class="dock-btn" type="button" aria-expanded="false" title="我的地点"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="dock-loc-name">选地点</span></button>
+        <button id="dock-fire" class="dock-btn dock-fire" type="button" title="在地图当前位置放一朵烟花"><span class="sp-star">✳</span><span>放烟花</span></button>
+        <button id="dock-lantern" class="dock-btn" type="button" title="放孔明灯写心愿"><span>🏮</span><span>孔明灯</span></button>
+        <button id="dock-zen" class="dock-btn" type="button" aria-pressed="false" title="隐藏所有悬浮面板，只看地图"><span>⛶</span><span id="dock-zen-label">沉浸</span></button>
+      </div>
       <button id="map-note-toggle" class="map-note-toggle" type="button">查看地图说明</button>
       <div class="dm-dock" id="dm-dock">
         <button id="danmaku-toggle" class="danmaku-toggle" type="button" aria-pressed="true" aria-label="关闭弹幕" title="关闭弹幕"><span class="dm-badge" aria-hidden="true">弹</span><span id="danmaku-state">弹幕 开</span></button>
@@ -5294,6 +5425,136 @@ function initV44(){
   if(/^https?:$/.test(location.protocol)){ fetchCheers(true); setInterval(function(){ if(!document.hidden) fetchCheers(false); }, 12000); }
 }
 
+/* ===== v45 地图绝对主角：默认沉浸 + 悬浮控制岛 + 省情浮卡 + 交互升级 ===== */
+var IMMERSE_KEY = 'nymap_immerse_v1';
+function setImmersive(mode){
+  // mode: 'immersive' 全沉浸（两侧都收）/ 'loc' 只开左栏 / 'feed' 只开右栏 / 'both' 两侧全开 / 'zen' 全部隐藏
+  var app = $('app-main');
+  app.classList.remove('immersive-on', 'loc-open', 'feed-open-mode', 'zen-mode');
+  if(mode === 'loc') app.classList.add('loc-open');
+  else if(mode === 'feed'){ app.classList.add('immersive-on', 'feed-open-mode'); app.classList.toggle('feed-collapsed', false); }
+  else if(mode === 'both'){ app.classList.remove('feed-collapsed'); }
+  else if(mode === 'zen'){ app.classList.add('zen-mode'); }
+  else { app.classList.add('immersive-on'); app.classList.add('feed-collapsed'); app.classList.remove('feed-collapsed'); }
+  // 统一用 immersive-on 表达左栏隐藏，feed-collapsed 只控制右栏
+  if(mode === 'both'){ app.classList.remove('immersive-on'); app.classList.remove('feed-collapsed'); }
+  if(mode === 'immersive'){ app.classList.remove('feed-collapsed'); }
+  var lb = $('dock-loc'); if(lb) lb.setAttribute('aria-expanded', mode === 'loc' || mode === 'both' ? 'true' : 'false');
+  var zb = $('dock-zen'); if(zb){ zb.setAttribute('aria-pressed', mode === 'zen' ? 'true' : 'false'); zb.classList.toggle('is-on', mode === 'zen'); }
+  var zl = $('dock-zen-label'); if(zl) zl.textContent = mode === 'zen' ? '退出沉浸' : '沉浸';
+  var ft = $('feed-toggle'); if(ft) ft.setAttribute('aria-pressed', (mode === 'feed' || mode === 'both') ? 'true' : 'false');
+  if(canvas){ resizeCanvas(); refitMapToStage(); setTimeout(refitMapToStage, 460); }
+  try{ localStorage.setItem(IMMERSE_KEY, mode); }catch(e){}
+}
+function updateDockLocName(){
+  var el = $('dock-loc-name'); if(!el) return;
+  var p = (typeof currentPlace === 'function') ? currentPlace() : null;
+  el.textContent = p && p.names && p.names.length ? p.names[p.names.length - 1] : '选地点';
+}
+function renderHoverCard(f, sx, sy){
+  var card = $('hover-card'); if(!card) return;
+  if(!f || !isRegion(f) || window.innerWidth <= 900){ card.hidden = true; return; }
+  var code = f.properties.adcode, af = aggFire[code] || 0, as = aggShare[code] || 0;
+  var culture = (typeof CULTURE_PROV !== 'undefined') ? CULTURE_PROV[String(code).slice(0,2)] : null;
+  var stCount = (stamps && stamps[String(code).slice(0,2)]) ? stamps[String(code).slice(0,2)].n : 0;
+  card.innerHTML = '<div class="hc-title">' + f.properties.name + '<span>单击进入 · Shift 点击放烟花</span></div>'
+    + '<div class="hc-stats"><b>' + af + '</b> 朵烟花 <i>·</i> <b>' + as + '</b> 条留言' + (stCount ? ' <i>·</i> <b>已盖章 ' + stCount + ' 次</b>' : '') + '</div>'
+    + (culture ? '<div class="hc-culture">' + culture.greet + '　' + culture.heritage.split(' · ').slice(0,2).join(' · ') + '</div>' : '');
+  card.hidden = false;
+  var appR = $('app-main').getBoundingClientRect();
+  var x = sx + 18, y = sy - 64;
+  if(x + 250 > appR.width - 20) x = sx - 264;
+  if(y < 12) y = sy + 22;
+  card.style.left = x + 'px'; card.style.top = y + 'px';
+}
+function hideHoverCard(){ var c = $('hover-card'); if(c) c.hidden = true; }
+function updateCoordHUD(sx, sy){
+  var hud = $('coord-hud'); if(!hud || window.innerWidth <= 900) return;
+  try{
+    var w = toWorld(sx, sy);
+    var lon = w[0] * 180 / Math.PI;
+    var lat = (2 * Math.atan(Math.exp(w[1])) - Math.PI/2) * 180 / Math.PI;
+    hud.textContent = '经度 ' + lon.toFixed(2) + '°E · 纬度 ' + lat.toFixed(2) + '°N · 点击放烟花 / 双击放大';
+  }catch(e){}
+}
+function placeArcEffect(fx, fy, tx, ty){
+  // 点击选中地点时，从中心飞向目标的金色流星弧线
+  for(var i=0;i<28;i++){
+    var t = i / 28;
+    var x = fx + (tx - fx) * t, y = fy + (ty - fy) * t - Math.sin(Math.PI * t) * 90;
+    if(typeof pushSpark === 'function' && tx !== undefined){
+      pushSpark(x, y, (Math.random()-.5)*1.4, -Math.random()*1.6 - 0.4, '#ffd27a', 1.5, 0.03, 0.95, true, 0.45);
+    }
+  }
+}
+function initV45(){
+  // 桌面默认进入沉浸全屏（地图绝对主角），手机保持底部抽屉
+  var mode = 'immersive';
+  try{ mode = localStorage.getItem(IMMERSE_KEY) || 'immersive'; }catch(e){}
+  if(window.innerWidth > 900) setImmersive(mode); else setImmersive('immersive');
+  updateDockLocName();
+  var lb = $('dock-loc');
+  if(lb) lb.addEventListener('click', function(){
+    $('feed-toggle').click();
+  });
+  var fb = $('dock-fire');
+  if(fb) fb.addEventListener('click', function(){
+    var b = $('btn-fire'); if(b && b.textContent.indexOf('放一朵烟花') >= 0){ b.click(); return; }
+    var a = showArea(); fireAtScreen(a.l + a.w*(0.3+Math.random()*0.4), a.t + a.h*0.72, (Math.random()*5)|0, null);
+  });
+  var lt = $('dock-lantern'); if(lt) lt.addEventListener('click', function(){ if(typeof openLanternComposer === 'function') openLanternComposer(); });
+  var zb = $('dock-zen');
+  if(zb) zb.addEventListener('click', function(){ var app = $('app-main'); setImmersive(app.classList.contains('zen-mode') ? 'immersive' : 'zen'); });
+  // 拦截原 feed-toggle：桌面点留言按钮走沉浸切换，保证点击都能开关
+  var ft = $('feed-toggle');
+  if(ft){
+    ft.addEventListener('click', function(){
+      if(window.innerWidth <= 900) return;
+      var app = $('app-main');
+      var collapsed = app.classList.contains('feed-collapsed');
+      app.classList.toggle('immersive-on', collapsed);
+      app.classList.remove('loc-open');
+      $('dock-loc').setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      updateDockLocName();
+    });
+  }
+  var fc = $('feed-close');
+  if(fc) fc.addEventListener('click', function(){ if(window.innerWidth > 900 && !$('app-main').classList.contains('feed-collapsed')) $('feed-toggle').click(); });
+  // 监听地点变化更新胶囊文字
+  var lp = $('location-panel');
+  if(lp && typeof MutationObserver !== 'undefined'){
+    var ob = new MutationObserver(function(){ updateDockLocName(); });
+    ob.observe($('place-name') || lp, {childList:true, characterData:true, subtree:true});
+  }
+  // 地图交互升级：Shift 点击放烟花、双击放大、省情浮卡、经纬度 HUD
+  if(canvas){
+    canvas.addEventListener('click', function(e){
+      if(window.innerWidth <= 900) return;
+      var p = clientToCanvas(e.clientX, e.clientY);
+      if(e.shiftKey || e.altKey){ fireAtScreen(p[0], p[1], (Math.random()*5)|0, null); e.stopImmediatePropagation(); e.preventDefault(); }
+    }, true);
+    canvas.addEventListener('dblclick', function(e){
+      var p = clientToCanvas(e.clientX, e.clientY);
+      zoomAt(p[0], p[1], 1.5);
+      e.preventDefault();
+    });
+    canvas.addEventListener('pointermove', function(e){
+      var p = clientToCanvas(e.clientX, e.clientY);
+      updateCoordHUD(p[0], p[1]);
+      if(e.buttons || window.innerWidth <= 900){ hideHoverCard(); return; }
+      var f = (typeof hitFeature === 'function') ? hitFeature(p[0], p[1]) : null;
+      if(f && f !== state.selected){ renderHoverCard(f, p[0], p[1]); }
+      else hideHoverCard();
+    });
+    canvas.addEventListener('pointerleave', hideHoverCard);
+  }
+  // Esc 退出沉浸
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && $('app-main').classList.contains('zen-mode')) setImmersive('immersive');
+  });
+}
+function appStateKeepLoc(){ var a = $('app-main'); return a.classList.contains('loc-open') || !a.classList.contains('immersive-on'); }
+
 function setLocSheetOpen(open){
   var app = $('app-main'); if(!app || window.innerWidth > 900) return;
   if(open){ app.classList.remove('sheet-feed'); app.classList.add('sheet-loc'); }
@@ -6352,6 +6613,7 @@ function init(){
   initV21();
   initV28();
   initV44();
+  initV45();
   updateDanmakuUI();
   updateCountdown();
   setInterval(updateCountdown, 1000);
