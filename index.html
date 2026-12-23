@@ -7592,7 +7592,27 @@ function drawDanmaku(ts){
    ========================================================================== */
 var v46Comets = [], v46River = [], v46Arc = null, v46Charge = {active:false, x:0, y:0, t0:0}, v46OvLast = 0;
 var v46SuppressClickUntil = 0, v46SoundOn = false, v46Audio = null, v46LastBoom = 0;
-var v46Room = {code:null, lastTs:0, timer:null, seen:{}};
+var v46Room = {code:null, lastTs:0, timer:null, seen:{}, items:[], gap:8000, inflight:false};
+// 同源调用 /api/cheer：消除跨域 OPTIONS 预检翻倍请求，GitHub Pages 静态镜像自动回退 pages.dev
+try{
+  if(typeof CHEER_API !== 'undefined' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1'){
+    if(/(^|\.)qingqiu\.abrdns\.com$/.test(location.hostname) || location.hostname === 'kuanian-map2027.pages.dev'){
+      CHEER_API = location.origin + '/api/cheer';
+    }
+  }
+}catch(e){}
+var _v46LobbyGap = 20000, _v46Cid = '';
+function v46ClientId(){
+  if(_v46Cid) return _v46Cid;
+  try{
+    _v46Cid = localStorage.getItem('nymap_cid_v1') || '';
+    if(!/^[A-Za-z0-9_-]{8,64}$/.test(_v46Cid)){
+      _v46Cid = 'c' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      localStorage.setItem('nymap_cid_v1', _v46Cid);
+    }
+  }catch(e){ _v46Cid = _v46Cid || ('c' + Math.random().toString(36).slice(2, 14)); }
+  return _v46Cid;
+}
 var V46_COLORS = ['#e83c3c', '#f4a83b', '#ffd166', '#2ab7a9', '#f26b8a', '#9b6bff'];
 var V46_PALETTES = [
   {name:'故宫朱砂', cols:['#d8362c','#f3cf86','#1b6e7a','#3b1f4a','#f07a45'], desc:'朱红宫墙、鎏金铜瓦与青釉彩画，端庄又热烈的一组传统色。'},
@@ -8226,20 +8246,154 @@ function v46RenderRoomMsgs(list){
   }
   box.innerHTML = h || '<p class="hr-empty" style="text-align:center;padding:14px 6px">房间里还很安静，发第一句「陪你等零点」点亮今晚吧。</p>';
 }
+/* ---- WebSocket 实时推送层（Durable Object Hibernation 后端；断开自动回退 HTTP 自适应轮询，双保险） ---- */
+var v46Ws = {pub:null, room:null, pubOn:false, roomOn:false, pubGap:2000, roomGap:2000, pubT:null, roomT:null, roomCode:null, pubBooted:false};
+function v46WsBase(){
+  try{
+    if(/^https?:$/.test(location.protocol)){
+      var h = location.hostname || '';
+      if(/(^|\.)abrdns\.com$/.test(h) || /(^|\.)pages\.dev$/.test(h) || h === 'localhost' || h === '127.0.0.1'){
+        return (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/api/ws';
+      }
+    }
+  }catch(e){}
+  return 'wss://www.qingqiu.abrdns.com/api/ws';
+}
+function v46ApplyLiveItem(it, fromRoom){
+  try{
+    if(!it || typeof it.text !== 'string' || !it.text) return;
+    it.ts = Number(it.ts) || Date.now();
+    if(fromRoom){
+      if(!v46Room.code || !v46Room.code) return;
+      var key = (it.ts||0) + '|' + (it.text||'');
+      if(v46Room.seen[key]) return;
+      v46Room.seen[key] = 1;
+      var arr = v46Room.items || [];
+      arr.push(it);
+      arr.sort(function(a,b){ return (a.ts||0)-(b.ts||0); });
+      if(arr.length > 60) arr = arr.slice(-60);
+      v46Room.items = arr;
+      var wasNew = it.ts > (v46Room.lastTs || 0);
+      v46Room.lastTs = Math.max(v46Room.lastTs || 0, it.ts);
+      v46RenderRoomMsgs(arr.slice(-30).reverse());
+      if(wasNew && it.ts > Date.now() - 60000){
+        try{ explode(W*(0.22 + Math.random()*0.56), H*0.22 + Math.random()*H*0.18, it.color || '#ffd166', Math.floor(Math.random()*3)); }catch(e){}
+        if(typeof dmSpawn === 'function' && (danmakuOn || show.active)){
+          try{ dmSpawn({text:(it.name ? it.name + '：' : '') + it.text, system:true}); }catch(e2){}
+        }
+        var st = $('room-status'); if(st) st.textContent = '实时收到远方祝福 · 已在地图上绽放';
+      }
+    } else {
+      for(var i=0;i<cheerItems.length;i++){
+        if((cheerItems[i].ts||0) === it.ts && cheerItems[i].text === it.text) return;
+      }
+      cheerItems.push(it);
+      if(cheerItems.length > 300) cheerItems = cheerItems.slice(-300);
+      if(it.ts > Date.now() - 30000){
+        v46FireAtCode(it.code, it.color || '#ffd166');
+        if(typeof dmSpawn === 'function' && (danmakuOn || (typeof show !== 'undefined' && show.active))){
+          try{ dmSpawn({text: (it.name ? it.name + '：' : '') + it.text}); }catch(e){}
+        }
+      }
+      if(typeof renderCheerWall === 'function') renderCheerWall();
+    }
+  }catch(e){}
+}
+function v46WsConnectPub(){
+  if(!/^https?:$/.test(location.protocol) || typeof WebSocket === 'undefined') return;
+  if(v46Ws.pub && (v46Ws.pub.readyState === 0 || v46Ws.pub.readyState === 1)) return;
+  var sock;
+  try{ sock = new WebSocket(v46WsBase()); }catch(e){ v46Ws.pubOn = false; return; }
+  v46Ws.pub = sock;
+  setTimeout(function(){ try{ if(v46Ws.pub === sock && sock.readyState === 0) sock.close(); }catch(e){} }, 12000);
+  sock.onopen = function(){
+    if(v46Ws.pub !== sock) return;
+    v46Ws.pubOn = true; v46Ws.pubGap = 2000;
+  };
+  sock.onmessage = function(ev){
+    try{
+      var d = JSON.parse(ev.data);
+      if(d && d.type === 'cheer' && d.item) v46ApplyLiveItem(d.item, false);
+    }catch(e){}
+  };
+  sock.onerror = function(){ try{ sock.close(); }catch(e){} };
+  sock.onclose = function(){
+    if(v46Ws.pub !== sock) return;
+    v46Ws.pubOn = false; v46Ws.pub = null;
+    if(v46Ws.pubT) clearTimeout(v46Ws.pubT);
+    var wait = v46Ws.pubGap + Math.floor(Math.random() * 1000);
+    v46Ws.pubGap = Math.min(30000, Math.round(v46Ws.pubGap * 1.6));
+    v46Ws.pubT = setTimeout(v46WsConnectPub, wait);
+  };
+}
+function v46WsConnectRoom(code){
+  if(v46Ws.roomT){ clearTimeout(v46Ws.roomT); v46Ws.roomT = null; }
+  if(v46Ws.room){ try{ v46Ws.room.onclose = null; v46Ws.room.close(); }catch(e){} v46Ws.room = null; }
+  v46Ws.roomOn = false; v46Ws.roomGap = 2000; v46Ws.roomCode = code || null;
+  if(!code || !/^https?:$/.test(location.protocol) || typeof WebSocket === 'undefined') return;
+  var sock;
+  try{ sock = new WebSocket(v46WsBase() + '?room=' + encodeURIComponent(code)); }catch(e){ return; }
+  v46Ws.room = sock;
+  setTimeout(function(){ try{ if(v46Ws.room === sock && sock.readyState === 0) sock.close(); }catch(e){} }, 12000);
+  sock.onopen = function(){
+    if(v46Ws.room !== sock) return;
+    v46Ws.roomOn = true; v46Ws.roomGap = 2000;
+    try{ v46PollRoom(); }catch(e){}
+  };
+  sock.onmessage = function(ev){
+    try{
+      var d = JSON.parse(ev.data);
+      if(d && d.type === 'cheer' && d.item) v46ApplyLiveItem(d.item, true);
+    }catch(e){}
+  };
+  sock.onerror = function(){ try{ sock.close(); }catch(e){} };
+  sock.onclose = function(){
+    if(v46Ws.room !== sock) return;
+    v46Ws.roomOn = false; v46Ws.room = null;
+    if(!v46Room.code || v46Room.code !== code) return;
+    var wait = v46Ws.roomGap + Math.floor(Math.random() * 1000);
+    v46Ws.roomGap = Math.min(30000, Math.round(v46Ws.roomGap * 1.6));
+    v46Ws.roomT = setTimeout(function(){ v46WsConnectRoom(code); }, wait);
+  };
+}
+function v46BootPubWs(){
+  v46Ws.pubBooted = true; v46WsConnectPub();
+}
+if(typeof window !== 'undefined' && /^https?:$/.test(location.protocol)){
+  setTimeout(v46BootPubWs, 2500);
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden){
+      if(!v46Ws.pubOn) v46WsConnectPub();
+      if(v46Room.code && !v46Ws.roomOn) v46WsConnectRoom(v46Room.code);
+      try{ fetchCheers(true); }catch(e){}
+    }
+  });
+}
+
+function v46CheerGetUrl(room){ return CHEER_API + '.js' + (room ? ('?room=' + encodeURIComponent(room)) : ''); }
 function v46RoomPost(roomCode, body){
   return fetch(CHEER_API, {
     method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({
       text:String(body.text || '').slice(0, 36), name:String(body.name || '同路人').slice(0, 16),
-      code:String(body.code || '100000'), room:roomCode || undefined, color:body.color || '#ffd166'
+      code:String(body.code || '100000'), room:roomCode || undefined, color:body.color || '#ffd166', cid:v46ClientId()
     })
-  }).then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json().catch(function(){ return {}; }); });
+  }).then(function(r){ return r.json().catch(function(){ return {ok:false}; }); }).then(function(j){
+    if(!j || !j.ok) throw new Error((j && j.error) || 'send_failed');
+    return j;
+  });
+}
+function v46ScheduleRoomPoll(ms){
+  if(v46Room.timer) clearTimeout(v46Room.timer);
+  v46Room.gap = ms;
+  v46Room.timer = setTimeout(function(){ v46PollRoom(); }, ms);
 }
 function v46JoinRoom(code, silent){
   code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
   if(code.length < 2){ toast('房间号至少 2 位字母或数字'); return; }
   v46Room.code = code;
   v46Room.seen = {};
+  v46WsConnectRoom(code);
   v46Room.lastTs = 0; // 首次拉取只渲染列表不触发爆炸，之后的新消息放烟花
   try{ sessionStorage.setItem('nymap_room_v46', code); }catch(e){}
   try{
@@ -8248,57 +8402,81 @@ function v46JoinRoom(code, silent){
   }catch(e){}
   v46UpdateRoomPill();
   var st = $('room-status'); if(st) st.textContent = '正在连接房间 ' + code + '…';
-  // 首次历史拉取
-  fetch(CHEER_API + '?room=' + encodeURIComponent(code) + '&since=0', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+  v46Room.items = [];
+  // 首次历史拉取（服务端统一返回最近 60 条，利于 CDN/边缘缓存共享）
+  fetch(v46CheerGetUrl(code)).then(function(r){ return r.json(); }).then(function(d){
     var list = (d && (d.items || d.list)) || [];
     if(!Array.isArray(list)) list = [];
     list.sort(function(a,b){ return (b.ts||0) - (a.ts||0); });
-    var maxTs = v46Room.lastTs;
+    v46Room.items = list.slice(0, 60);
+    var maxTs = 0;
     for(var i=0;i<list.length;i++){ v46Room.seen[(list[i].ts||0)+'|'+(list[i].text||'')] = 1; if((list[i].ts||0) > maxTs) maxTs = list[i].ts||0; }
-    v46Room.lastTs = maxTs || Date.now();
+    v46Room.lastTs = maxTs || (d && d.serverNow) || Date.now();
     v46RenderRoomMsgs(list.slice(0, 30));
-    if(st) st.textContent = '房间已连接 · 已有 ' + list.length + ' 条祝福，每 6 秒与远方朋友同步一次';
+    if(st) st.textContent = d && d.degraded ? '房间云端繁忙，稍后自动重连；本地仍可放烟花' : ('房间已连接 · 已有 ' + list.length + ' 条祝福，每 8 秒同步一次');
   }).catch(function(){ if(st) st.textContent = '房间暂时连不上服务器，本地仍可放烟花，稍后会自动重试'; });
-  if(v46Room.timer) clearInterval(v46Room.timer);
-  v46Room.timer = setInterval(v46PollRoom, 6500);
+  v46ScheduleRoomPoll(4000);
   if(!silent) toast('已加入零点房间 ' + code + '，把链接发给朋友就能同屏');
   if(!silent && $('room-modal') && $('room-modal').hidden) openDialog('room-modal', 'room-send');
 }
 function v46PollRoom(){
-  if(!v46Room.code || document.hidden) return;
-  fetch(CHEER_API + '?room=' + encodeURIComponent(v46Room.code) + '&since=' + (v46Room.lastTs || 0), {cache:'no-store'})
+  if(!v46Room.code) return;
+  if(document.hidden){ v46ScheduleRoomPoll(v46Room.gap || 10000); return; }
+  if(v46Room.inflight){ v46ScheduleRoomPoll(v46Room.gap || 10000); return; }
+  v46Room.inflight = true;
+  var code = v46Room.code;
+  fetch(v46CheerGetUrl(code))
     .then(function(r){ return r.json(); }).then(function(d){
+      v46Room.inflight = false;
+      if(v46Room.code !== code) return;
+      if(d && d.degraded){
+        v46ScheduleRoomPoll(Math.min(60000, (v46Room.gap || 10000) * 1.8));
+        return;
+      }
       var list = (d && (d.items || d.list)) || [];
-      if(!Array.isArray(list) || !list.length) return;
+      if(!Array.isArray(list)) list = [];
       list.sort(function(a,b){ return (a.ts||0) - (b.ts||0); });
-      var fresh = [];
+      var fresh = [], merged = v46Room.items || [], known = {};
+      for(var m=0;m<merged.length;m++) known[(merged[m].ts||0)+'|'+(merged[m].text||'')] = 1;
       for(var i=0;i<list.length;i++){
         var it = list[i], key = (it.ts||0) + '|' + (it.text||'');
-        if(v46Room.seen[key]) continue;
-        v46Room.seen[key] = 1;
-        if((it.ts||0) > (v46Room.lastTs||0)) fresh.push(it);
-      }
-      if(!fresh.length) return;
-      v46Room.lastTs = Math.max(v46Room.lastTs||0, fresh[fresh.length-1].ts || Date.now());
-      // 合并到展示列表
-      var box = $('room-list'), prevItems = [];
-      // 从本地重新拉取最近列表渲染，简单可靠
-      fetch(CHEER_API + '?room=' + encodeURIComponent(v46Room.code) + '&since=0', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(dd){
-        var all = ((dd && (dd.items || dd.list)) || []).sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
-        v46RenderRoomMsgs(all.slice(0, 30));
-      }).catch(function(){});
-      for(var j=0;j<fresh.length;j++){
-        var m = fresh[j];
-        try{ explode(W*(0.22 + Math.random()*0.56), H*0.22 + Math.random()*H*0.18, m.color || '#ffd166', j%5); }catch(e){}
-        if(typeof dmSpawn === 'function' && (danmakuOn || show.active)){
-          try{ dmSpawn({text:(m.name ? m.name + '：' : '') + m.text, system:true}); }catch(e2){}
+        if(!known[key]){ known[key] = 1; merged.push(it); }
+        if(!v46Room.seen[key]){
+          v46Room.seen[key] = 1;
+          if((it.ts||0) > (v46Room.lastTs||0)) fresh.push(it);
         }
       }
-      var st = $('room-status'); if(st) st.textContent = '刚刚收到 ' + fresh.length + ' 条远方祝福，已在地图上绽放';
-    }).catch(function(){});
+      merged.sort(function(a,b){ return (a.ts||0)-(b.ts||0); });
+      if(merged.length > 60) merged = merged.slice(-60);
+      v46Room.items = merged;
+      if(Object.keys(v46Room.seen).length > 3000){ var ns = {}; for(var z=0;z<merged.length;z++) ns[(merged[z].ts||0)+'|'+(merged[z].text||'')] = 1; v46Room.seen = ns; }
+      var st = $('room-status');
+      if(fresh.length){
+        fresh.sort(function(a,b){ return (a.ts||0)-(b.ts||0); });
+        v46Room.lastTs = Math.max(v46Room.lastTs||0, fresh[fresh.length-1].ts || Date.now());
+        v46RenderRoomMsgs(merged.slice(-30).reverse());
+        var fireN = Math.min(6, fresh.length);
+        for(var j=0;j<fireN;j++){
+          var fm = fresh[fresh.length - 1 - j];
+          try{ explode(W*(0.22 + Math.random()*0.56), H*0.22 + Math.random()*H*0.18, fm.color || '#ffd166', j%3); }catch(e){}
+          if(typeof dmSpawn === 'function' && (danmakuOn || show.active)){
+            try{ dmSpawn({text:(fm.name ? fm.name + '：' : '') + fm.text, system:true}); }catch(e2){}
+          }
+        }
+        if(st) st.textContent = '刚刚收到 ' + fresh.length + ' 条远方祝福，已在地图上绽放';
+        v46ScheduleRoomPoll(v46Ws.roomOn ? 600000 : 6000);
+      } else {
+        if(st && !fresh.length && (!st.textContent || st.textContent.indexOf('正在') === 0)) st.textContent = '房间已连接 · 每 8 秒同步一次';
+        v46ScheduleRoomPoll(v46Ws.roomOn ? 600000 : 8000);
+      }
+    }).catch(function(){
+      v46Room.inflight = false;
+      v46ScheduleRoomPoll(Math.min(60000, (v46Room.gap || 10000) * 1.8));
+    });
 }
 function leaveRoom(){
-  if(v46Room.timer){ clearInterval(v46Room.timer); v46Room.timer = null; }
+  v46Ws.roomOn = false; if(v46Ws.roomT){ clearTimeout(v46Ws.roomT); v46Ws.roomT = null; } if(v46Ws.room){ try{ v46Ws.room.onclose = null; v46Ws.room.close(); }catch(e){} v46Ws.room = null; }
+  if(v46Room.timer){ clearTimeout(v46Room.timer); clearInterval(v46Room.timer); v46Room.timer = null; }
   v46Room.code = null;
   try{ sessionStorage.removeItem('nymap_room_v46'); }catch(e){}
   try{
@@ -8348,21 +8526,27 @@ function drawInviteTicket(){
 /* ---- ⑤ 公屏祝福与地图真烟花联动（覆盖 fetchCheers / sendCheer，保留祝福墙渲染） ---- */
 function fetchCheers(force){
   if(!/^https?:$/.test(location.protocol)) return Promise.resolve(false);
-  var now = Date.now(); if(!force && now - cheerLastFetch < 15000) return Promise.resolve(false);
+  var now = Date.now();
+  if(v46Ws.pubOn && !force){ if(now - cheerLastFetch < 600000) return Promise.resolve(false); }
+  else if(!force && now - cheerLastFetch < _v46LobbyGap) return Promise.resolve(false);
   cheerLastFetch = now;
-  var since = cheerItems.length ? (cheerItems[cheerItems.length - 1].ts || 0) : (now - 600000);
-  return fetch(CHEER_API + '?since=' + since, {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+  return fetch(v46CheerGetUrl('')).then(function(r){ return r.json(); }).then(function(d){
+    if(d && d.degraded){ _v46LobbyGap = Math.min(90000, Math.round(_v46LobbyGap * 1.6)); return false; }
+    _v46LobbyGap = 20000;
     if(d && Array.isArray(d.items) && d.items.length){
-      var known = {};
+      var known = {}, freshNew = [];
       for(var i=0;i<cheerItems.length;i++) known[cheerItems[i].ts + '|' + cheerItems[i].text] = true;
       for(var j=0;j<d.items.length;j++){
         var it = d.items[j], key = it.ts + '|' + it.text;
-        if(!known[key]){ known[key] = true; cheerItems.push(it); }
+        if(!known[key]){ known[key] = true; cheerItems.push(it); freshNew.push(it); }
       }
       if(cheerItems.length > 300) cheerItems = cheerItems.slice(-300);
-      for(var k=0;k<d.items.length;k++){
-        var nk = d.items[k];
-        if(nk.ts > Date.now() - 12000){
+      var refNow = (d && d.serverNow) || now;
+      freshNew.sort(function(a,b){ return (a.ts||0)-(b.ts||0); });
+      var fireN = Math.min(6, freshNew.length);
+      for(var k=freshNew.length - fireN;k<freshNew.length;k++){
+        var nk = freshNew[k];
+        if(nk && nk.ts > refNow - 20000){
           v46FireAtCode(nk.code, nk.color || '#ffd166');
           if(typeof danmakuOn !== 'undefined' && (danmakuOn || (typeof show !== 'undefined' && show.active))){
             try{ dmSpawn({text: (nk.name ? nk.name + '：' : '') + nk.text}); }catch(e){}
@@ -8372,7 +8556,7 @@ function fetchCheers(force){
     }
     renderCheerWall();
     return true;
-  }).catch(function(){ return false; });
+  }).catch(function(){ _v46LobbyGap = Math.min(90000, Math.round(_v46LobbyGap * 1.5)); return false; });
 }
 function sendCheer(){
   var txtEl = $('cheer-input'), nameEl = $('cheer-name');
