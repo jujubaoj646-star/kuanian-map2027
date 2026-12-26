@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>卡密制卡台 · 跨年地图</title>
+<style>
+  :root{color-scheme:light}
+  *{box-sizing:border-box}
+  body{margin:0;padding:22px 14px 60px;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(180deg,#fff8ec,#ffe8d2 60%,#ffe3cc);color:#4c2230;min-height:100vh}
+  .wrap{max-width:680px;margin:0 auto}
+  h1{margin:0;font-size:23px;color:#a31728;letter-spacing:.03em}
+  .sub{margin:6px 0 16px;font-size:12.5px;color:#7f4a44;line-height:1.6}
+  .card{background:linear-gradient(180deg,#fffdf9,#fff8ef);border:1px solid rgba(208,142,62,.36);border-radius:20px;padding:16px 15px;margin-bottom:12px;box-shadow:0 10px 26px -18px rgba(150,54,28,.32)}
+  .card h2{margin:0 0 10px;font-size:16px;color:#8c1d2b}
+  label{display:block;margin:10px 0 5px;font-size:12.5px;font-weight:700;color:#7a353c}
+  input,select{width:100%;height:46px;padding:0 12px;border-radius:13px;border:1.5px solid rgba(206,140,80,.45);background:#fff;color:#4c2230;font-size:15px;outline:none}
+  input:focus,select:focus{border-color:#dc3a38}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,222,145,.7);background:linear-gradient(135deg,#e0343c,#f27930);color:#fff;font-size:15px;font-weight:800;cursor:pointer;width:100%}
+  .btn:disabled{opacity:.6}
+  .btn.soft{background:#fff4e4;color:#9d202c;border-color:rgba(204,132,52,.45);font-weight:700;font-size:13px;min-height:44px}
+  .btn.sm{min-height:34px;font-size:12px;padding:0 10px;border-radius:10px;width:auto}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+  .chip{padding:8px 11px;border-radius:999px;border:1px solid rgba(210,140,60,.45);background:#fff5e4;color:#9a202c;font-size:12px;font-weight:700;cursor:pointer}
+  .chip.is-on{background:linear-gradient(135deg,#e0343c,#f27930);color:#fff;border-color:transparent}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .tab{min-height:44px;border-radius:12px;border:1px solid rgba(210,140,60,.4);background:#fff6e8;color:#8c4a42;font-weight:700;font-size:14px;cursor:pointer}
+  .tab.is-on{background:linear-gradient(135deg,#e0343c,#f27930);color:#fff}
+  .warn{background:#fff0d1;border:1px solid rgba(220,140,30,.5);color:#7a4304;padding:10px 12px;border-radius:12px;font-size:12.5px;line-height:1.65;margin:10px 0}
+  .key-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(210,150,90,.18);font-size:13px}
+  .key-code{flex:1;font-family:ui-monospace,Consolas,monospace;font-size:14.5px;font-weight:700;color:#6e1624;word-break:break-all}
+  .muted{color:#94685e;font-size:11.5px;margin-top:2px}
+  .batch{padding:11px 12px;border-radius:14px;background:#fff;border:1px solid rgba(210,150,90,.28);margin-top:8px}
+  .b-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:14px;color:#7d1c2a;flex-wrap:wrap}
+  .b-meta{margin-top:6px;font-size:12px;color:#7d4e46;line-height:1.65}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+  .tag.new{background:#e6f6ec;color:#167344}
+  .tag.used{background:#eef0f6;color:#57607a}
+  .tag.void{background:#fde8e8;color:#b5252c}
+  .actions2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .tip{font-size:11.5px;color:#8b5b50;line-height:1.7;margin-top:10px}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#5c1b28;color:#fff;padding:11px 18px;border-radius:14px;font-size:13.5px;max-width:90vw;z-index:50;display:none;box-shadow:0 10px 26px rgba(80,20,30,.35)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>卡密制卡台 · 跨年地图</h1>
+  <p class="sub">会员权益：皇冠金标与名片金框 · 专属金喜烟花礼花 · 不限次发起房间全员倒数 · 多卡天数累加。<br>所有数据只保存在你自己的 Cloudflare 数据库里，本页面已禁止搜索引擎收录。</p>
+
+  <div class="card">
+    <h2>管理密码</h2>
+    <div class="row2" style="grid-template-columns:1fr auto;align-items:end">
+      <div><input id="sec" type="password" placeholder="输入管理员密码（X-Admin-Key）" autocomplete="off" style="padding-left:12px"></div>
+      <button class="btn soft sm" id="btn-save-sec" type="button" style="height:46px;font-size:13px;padding:0 13px">本机记住</button>
+    </div>
+    <div class="tip">密码只用于请求你自己的后台接口，不会写入任何网页文件。首次使用可在项目「数据/.admin_secret.local」查看初始密码，建议之后改成你自己记得住的强密码。</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab is-on" data-tab="create" type="button">制作卡密</button>
+    <button class="tab" data-tab="batches" type="button">批次与作废</button>
+    <button class="tab" data-tab="list" type="button">库存与核销记录</button>
+  </div>
+
+  <div id="pane-create">
+    <div class="card">
+      <h2>生成一批新卡密</h2>
+      <label>快捷套餐模板（也可手动修改）</label>
+      <div class="chips" id="preset-chips">
+        <button class="chip is-on" data-plan="周卡 · 7天" data-days="7" data-price="9.9" type="button">周卡 · 7天</button>
+        <button class="chip" data-plan="月卡 · 30天" data-days="30" data-price="19.9" type="button">月卡 · 30天</button>
+        <button class="chip" data-plan="季卡 · 90天" data-days="90" data-price="39.9" type="button">季卡 · 90天</button>
+        <button class="chip" data-plan="跨年畅玩卡 · 180天" data-days="180" data-price="59.9" type="button">跨年畅玩 180天</button>
+        <button class="chip" data-plan="全年尊享卡 · 365天" data-days="365" data-price="99" type="button">全年卡 · 365天</button>
+      </div>
+      <div class="row2">
+        <div><label>套餐名称（会展示给买家）</label><input id="plan" maxlength="24" value="周卡 · 7天"></div>
+        <div><label>会员天数（1–3650）</label><input id="days" type="number" min="1" max="3650" value="7"></div>
+      </div>
+      <div class="row2">
+        <div><label>本次生成张数（1–100）</label><input id="count" type="number" min="1" max="100" value="10"></div>
+        <div><label>建议售价（元，仅作备注，可自行改）</label><input id="price" type="number" min="0" step="0.1" value="9.9"></div>
+      </div>
+      <label>批次备注（如渠道/客户/日期）</label>
+      <input id="note" maxlength="60" placeholder="例如：小红书私信发货 第1批">
+      <div style="margin-top:14px"><button class="btn" id="btn-create" type="button">生成卡密</button></div>
+    </div>
+
+    <div class="card" id="result-card" style="display:none">
+      <h2>本批卡密已生成（明文只显示这一次！）</h2>
+      <div class="warn">服务器只保存卡密的哈希指纹，不保存明文。请务必立即点下方「下载 CSV 表格」或「复制全部卡密」保存到你的手机/电脑，否则关闭本页后将无法找回完整卡号！</div>
+      <div class="actions2">
+        <button class="btn" id="btn-csv" type="button">下载 CSV 发货表</button>
+        <button class="btn soft" id="btn-copy-all" type="button">复制全部卡密</button>
+      </div>
+      <div class="tip" id="result-meta" style="font-weight:700;color:#a31728"></div>
+      <div id="key-list" style="margin-top:8px;max-height:340px;overflow-y:auto"></div>
+    </div>
+  </div>
+
+  <div id="pane-batches" style="display:none">
+    <div class="card">
+      <h2>批次库存总览</h2>
+      <button class="btn soft" id="btn-refresh-batches" type="button">刷新批次</button>
+      <div id="batch-list" style="margin-top:10px"></div>
+      <div class="tip">说明：列表只统计张数（库内不留卡密明文），完整卡号请查你当时下载的 CSV 文件。</div>
+    </div>
+    <div class="card">
+      <h2>作废未使用的卡密</h2>
+      <p class="sub" style="margin:0 0 8px">退款或防止泄露时，从你的 CSV 里复制完整卡密粘贴到这里即可作废（已兑换的卡不受影响）。</p>
+      <input id="void-code" placeholder="粘贴完整卡密，例如 KN27-XXXXX-XXXXX-XXXXX">
+      <div style="margin-top:10px"><button class="btn soft" id="btn-void" type="button">确认作废这张卡</button></div>
+    </div>
+  </div>
+
+  <div id="pane-list" style="display:none">
+    <div class="card">
+      <h2>最近卡密使用记录（最多显示 200 条）</h2>
+      <div class="row2" style="grid-template-columns:1fr auto">
+        <select id="flt-status">
+          <option value="">全部状态</option>
+          <option value="new" selected>仅未使用（库存）</option>
+          <option value="used">已兑换使用</option>
+          <option value="void">已作废</option>
+        </select>
+        <button class="btn soft sm" id="btn-refresh-list" type="button" style="height:46px">查询</button>
+      </div>
+      <div id="list-box" style="margin-top:10px"></div>
+      <div class="tip">隐私保护：买家兑换的是卡密本身，列表仅展示卡号前 8 位索引与尾号 ref，不会暴露完整卡密。</div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  var lastBatch = null;
+  function $(id){ return document.getElementById(id); }
+  function toast(m){
+    var t = $('toast'); t.textContent = m; t.style.display = 'block';
+    clearTimeout(t._t); t._t = setTimeout(function(){ t.style.display = 'none'; }, 3200);
+  }
+  function secret(){
+    var v = $('sec').value.trim();
+    if(!v){ toast('请先输入管理密码'); throw new Error('no_secret'); }
+    return v;
+  }
+  try{
+    var saved = localStorage.getItem('kn_admin_key') || '';
+    if(saved) $('sec').value = saved;
+  }catch(e){}
+  $('btn-save-sec').addEventListener('click', function(){
+    try{
+      if($('sec').value.trim()){ localStorage.setItem('kn_admin_key', $('sec').value.trim()); toast('已仅保存在这台设备的浏览器里'); }
+      else { localStorage.removeItem('kn_admin_key'); toast('已清除本机保存的密码'); }
+    }catch(e){ toast('本机存储不可用'); }
+  });
+
+  var tabs = document.querySelectorAll('.tab');
+  for(var i=0;i<tabs.length;i++) tabs[i].addEventListener('click', function(){
+    for(var j=0;j<tabs.length;j++) tabs[j].classList.remove('is-on');
+    this.classList.add('is-on');
+    var id = this.getAttribute('data-tab');
+    $('pane-create').style.display = id === 'create' ? '' : 'none';
+    $('pane-batches').style.display = id === 'batches' ? '' : 'none';
+    $('pane-list').style.display = id === 'list' ? '' : 'none';
+    if(id === 'batches') loadBatches();
+    if(id === 'list') loadList();
+  });
+
+  var chips = document.querySelectorAll('.chip');
+  for(var k=0;k<chips.length;k++) chips[k].addEventListener('click', function(){
+    for(var j=0;j<chips.length;j++) chips[j].classList.remove('is-on');
+    this.classList.add('is-on');
+    $('plan').value = this.getAttribute('data-plan');
+    $('days').value = this.getAttribute('data-days');
+    $('price').value = this.getAttribute('data-price');
+  });
+
+  function call(payload){
+    return fetch('/api/admin/cards', {
+      method:'POST', credentials:'same-origin',
+      headers:{'Content-Type':'application/json', 'x-admin-key':secret()},
+      body:JSON.stringify(payload)
+    }).then(function(r){ return r.json(); });
+  }
+
+  $('btn-create').addEventListener('click', function(){
+    var payload = {
+      action:'create',
+      plan: $('plan').value.trim() || '会员卡',
+      days: parseInt($('days').value,10) || 0,
+      count: parseInt($('count').value,10) || 0,
+      note: ($('price').value ? '参考售价¥' + $('price').value + ' · ' : '') + $('note').value.trim()
+    };
+    if(payload.count < 1 || payload.count > 100 || payload.days < 1){ toast('请检查天数和生成张数'); return; }
+    var b = $('btn-create'); b.disabled = true; b.textContent = '正在生成…';
+    call(payload).then(function(j){
+      b.disabled = false; b.textContent = '生成卡密';
+      if(!j || !j.ok){
+        toast(j && j.error === 'admin_auth' ? '管理密码不正确' : (j && j.error === 'admin_locked' ? '密码连续输错已临时锁定' : '生成失败：' + ((j && j.error) || '网络异常')));
+        return;
+      }
+      lastBatch = j;
+      $('result-card').style.display = '';
+      $('result-meta').textContent = '批次号：' + j.batch + ' ｜ 套餐：' + j.plan + '（' + j.days + '天） × ' + j.count + ' 张';
+      var box = $('key-list'); box.textContent = '';
+      j.cards.forEach(function(code, idx){
+        var row = document.createElement('div'); row.className = 'key-row';
+        var c = document.createElement('div'); c.className = 'key-code'; c.textContent = (idx+1) + '. ' + code;
+        var btn = document.createElement('button'); btn.className = 'btn soft sm'; btn.type = 'button'; btn.textContent = '复制';
+        btn.addEventListener('click', function(){
+          var one = code;
+          if(navigator.clipboard) navigator.clipboard.writeText(one).then(function(){ toast('已复制第 ' + (idx+1) + ' 张卡密'); });
+          else fallbackCopy(one);
+        });
+        row.appendChild(c); row.appendChild(btn);
+        box.appendChild(row);
+      });
+      $('result-card').scrollIntoView({behavior:'smooth', block:'start'});
+      toast('已生成 ' + j.count + ' 张卡密，请立刻导出保存！');
+    }).catch(function(e){
+      b.disabled = false; b.textContent = '生成卡密';
+      if(String(e.message) !== 'no_secret') toast('请求失败，请检查网络');
+    });
+  });
+
+  function fallbackCopy(txt){
+    var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand('copy'); toast('已复制'); }catch(e){ toast('请长按文本手动复制'); }
+    document.body.removeChild(ta);
+  }
+
+  $('btn-copy-all').addEventListener('click', function(){
+    if(!lastBatch) return;
+    var txt = lastBatch.cards.join('\n');
+    if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ toast('已复制全部 ' + lastBatch.cards.length + ' 张卡密'); }, function(){ fallbackCopy(txt); });
+    else fallbackCopy(txt);
+  });
+
+  $('btn-csv').addEventListener('click', function(){
+    if(!lastBatch) return;
+    var lines = [['序号','套餐名称','会员天数','完整卡密','批次号','备注','生成时间'].join(',')];
+    lastBatch.cards.forEach(function(code, i){
+      var note = ($('price').value ? '参考售价¥' + $('price').value + ' · ' : '') + $('note').value.trim();
+      note = note.replace(/"/g, '""');
+      lines.push([(i+1), '"' + lastBatch.plan.replace(/"/g,'""') + '"', lastBatch.days, code, lastBatch.batch, '"' + note + '"', new Date().toISOString()].join(','));
+    });
+    var blob = new Blob(['\uFEFF' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '卡密_' + lastBatch.batch + '.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    toast('CSV 已下载，发给买家时复制其中一张完整卡密即可');
+  });
+
+  function fmtTs(ms){
+    if(!ms) return '';
+    var d = new Date(Number(ms));
+    return (d.getMonth()+1) + '-' + d.getDate() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  }
+
+  function loadBatches(){
+    call({action:'batches'}).then(function(j){
+      var box = $('batch-list'); box.textContent = '';
+      if(!j || !j.ok){ toast('查询失败，请确认密码正确'); return; }
+      if(!j.batches || !j.batches.length){ box.textContent = '还没有生成过卡密'; return; }
+      j.batches.forEach(function(b){
+        var d = document.createElement('div'); d.className = 'batch';
+        var h = document.createElement('div'); h.className = 'b-head';
+        var s1 = document.createElement('span'); s1.textContent = b.plan + '（' + b.days + '天）';
+        var s2 = document.createElement('span'); s2.textContent = '剩 ' + b.unused + ' / 共 ' + b.total;
+        h.appendChild(s1); h.appendChild(s2);
+        var m = document.createElement('div'); m.className = 'b-meta';
+        m.textContent = '批次：' + b.batch + ' ｜ 已用 ' + b.used + ' · 作废 ' + b.voided + (b.note ? '\n备注：' + b.note : '') + (b.last_at ? ' ｜ 最后生成 ' + fmtTs(b.last_at) : '');
+        m.style.whiteSpace = 'pre-line';
+        d.appendChild(h); d.appendChild(m); box.appendChild(d);
+      });
+    }).catch(function(){});
+  }
+
+  function loadList(){
+    call({action:'list', status: $('flt-status').value || undefined, limit: 200}).then(function(j){
+      var box = $('list-box'); box.textContent = '';
+      if(!j || !j.ok){ toast('查询失败，请确认密码正确'); return; }
+      if(!j.rows || !j.rows.length){ box.textContent = '暂无记录'; return; }
+      var stMap = {new:['未使用','tag new'], used:['已兑换','tag used'], void:['已作废','tag void']};
+      j.rows.forEach(function(r){
+        var row = document.createElement('div'); row.className = 'key-row';
+        var info = document.createElement('div'); info.style.flex = '1';
+        var a = document.createElement('div'); a.textContent = r.prefix + '…-ref:' + r.ref;
+        a.style.fontFamily = 'ui-monospace,Consolas,monospace'; a.style.fontWeight = '700'; a.style.fontSize = '12.5px';
+        var b = document.createElement('div'); b.className = 'muted';
+        b.textContent = r.plan + ' · ' + r.days + '天' + (r.used_at ? ' · 兑换于 ' + fmtTs(r.used_at) : '');
+        info.appendChild(a); info.appendChild(b);
+        var tag = document.createElement('span'); var cfg = stMap[r.status] || [r.status,'tag'];
+        tag.className = cfg[1]; tag.textContent = cfg[0];
+        row.appendChild(info); row.appendChild(tag); box.appendChild(row);
+      });
+    }).catch(function(){});
+  }
+
+  $('btn-refresh-batches').addEventListener('click', loadBatches);
+  $('btn-refresh-list').addEventListener('click', loadList);
+  $('btn-void').addEventListener('click', function(){
+    var code = $('void-code').value.trim();
+    if(!code){ toast('先粘贴完整卡密'); return; }
+    call({action:'void', code:code}).then(function(j){
+      if(j && j.ok){ $('void-code').value = ''; toast(j.voided ? '该卡密已成功作废' : '未作废（可能已被兑换或卡号有误）'); loadBatches(); }
+      else toast('操作失败：' + ((j && j.error) || ''));
+    });
+  });
+})();
+</script>
+</body>
+</html>
