@@ -1,0 +1,1 @@
+window.__COORD_STATS__={"streets": 41352, "street_coord": 39774, "villages": 620573, "village_coord": 575912, "coord_source": "kakuilan/china_area_mysql cnarea_2023", "updated": "2026-12-19 20:56"};

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="night">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="喜跃 2027 · 山河花火夜：中国地图上的跨年烟花夜。画烟花、照片取色花火、孔明灯心愿、零点同屏房间与好友互动。">
+<meta name="theme-color" content="#c8282c">
+<link rel="icon" type="image/png" href="数据/brand/icon.png">
+<link rel="apple-touch-icon" href="数据/brand/emblem.webp">
+<link rel="preload" as="script" href="assets/app-v55-581dcbd6d3.js">
+<link rel="stylesheet" href="assets/style-v55-581dcbd6d3.css">
+<script defer src="assets/app-v55-581dcbd6d3.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="喜跃 2027">
+<meta property="og:title" content="喜跃 2027 · 山河花火夜 · 一起跨年放烟花">
+<meta property="og:description" content="在中国地图上画一朵烟花、点亮双城乡愁连线，零点同屏一起等跨年。">
+<meta property="og:image" content="og-cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="喜跃 2027">
+<meta name="twitter:description" content="画一朵烟花送给 TA，零点同屏一起等新年。">
+<meta name="twitter:image" content="og-cover.jpg">
+<title>喜跃 2027</title>
+<script>try{var _t=localStorage.getItem('nymap_theme_v3');document.documentElement.setAttribute('data-theme',_t==='light'?'light':'night');}catch(e){}</script>
+<style id="v55-critical">html,body{margin:0;background:#191a2c;-webkit-text-size-adjust:100%;text-size-adjust:100%}#map-stage{background:radial-gradient(ellipse at 50% 40%,#3a284c 0%,#202039 60%,#17182b 100%)}#v55-boot{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:999;pointer-events:none;padding:11px 18px;border-radius:999px;background:rgba(255,250,240,.96);color:#a31728;font:800 13px/1.3 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;letter-spacing:.04em;border:1px solid rgba(214,142,62,.45);box-shadow:0 10px 30px rgba(120,24,32,.18)}.v55-boot-hide{opacity:0;transition:opacity .25s}</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-symbol logo-mark" aria-hidden="true"><img class="brand-logo-img" src="assets/brand/emblem-sm.webp" alt=""></span>
+      <span class="brand-text"><span class="brand-name">喜跃 2027</span><span class="brand-year">2027</span><span id="app-version" class="app-version">v46</span></span>
+    </div>
+    <div class="head-search">
+      <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="search-input" class="search-input" type="search" autocomplete="off" aria-controls="search-results" aria-autocomplete="list" placeholder="搜索省、市、区县或街道" aria-label="搜索真实地点">
+      <button id="search-clear" class="search-clear" type="button" aria-label="清空搜索">×</button>
+      <button id="v52-search-locate" type="button" aria-label="定位到我" title="定位到我"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg><span>定位</span></button>
+      <div id="search-results" class="search-results" role="listbox"></div>
+    </div>
+    <div class="top-right">
+      <div class="countdown" role="timer" aria-live="off" aria-label="2027 年元旦倒计时" title="北京时间 2027 年 1 月 1 日 00:00">
+        <span class="cd-label">距 2027 元旦 · 北京时间</span>
+        <strong class="cd-clock"><span id="cd-day">--</span><small>天</small><span id="cd-hm">--:--</span><small>:</small><span id="cd-sec">--</span></strong>
+        <span id="cd-total" hidden></span>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换到夜空深色主题" title="切换到夜空深色主题" aria-pressed="false">
+        <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.65 1.65M17.15 17.15l1.65 1.65M18.8 5.2l-1.65 1.65M6.85 17.15L5.2 18.8"/></svg>
+      </button>
+      <button id="btn-sound" class="theme-toggle" type="button" aria-label="开启烟花音效" aria-pressed="false" title="开启烟花音效"><span style="font-size:12px;font-weight:700">静</span></button><button id="feed-toggle" class="feed-toggle" type="button" aria-pressed="true" aria-controls="feed-panel" aria-label="查看或收起跨年留言" title="查看跨年留言"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3z"/></svg><span>留言</span></button>
+    </div>
+  </header>
+
+  <div id="app-main" class="app-main">
+    <main id="map-stage" aria-label="中国行政区划地图">
+      <canvas id="map"></canvas>
+      <div id="fireworks-layer" aria-hidden="true"></div>
+      <div class="map-top">
+        <nav id="crumb" class="crumb" aria-label="地图层级"></nav>
+        <div class="map-tools">
+          <button id="zoom-in" class="map-btn" type="button" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button id="zoom-out" class="map-btn" type="button" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <button id="btn-home" class="map-btn" type="button" title="回到全国" aria-label="回到全国"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/></svg></button>
+          <button id="btn-locate" class="map-btn" type="button" title="定位到我" aria-label="定位到我"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></button>
+          <button id="btn-3d" class="map-btn btn-3d" type="button" aria-label="切换 2D 与 3D 视角" aria-pressed="false" title="切换到 3D 立体视角"><span>3D</span></button>
+        
+          <button id="me-open" class="map-btn v54-me-btn" type="button" title="我的 · 改名/钥匙/好友/卡密" aria-label="打开我的个人主页"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.5"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></svg><span id="me-badge" class="v54-badge" hidden>0</span></button>
+        </div>
+      </div>
+      <div id="hover-card" class="hover-card" hidden></div><div id="coord-hud" class="coord-hud">点击地图放烟花 · 双击放大 · Shift 连放</div>
+      <div id="map-note" class="map-note"><span id="map-note-text"></span><button id="map-note-close" class="map-note-close" type="button" aria-label="关闭说明">×</button></div>
+            <div id="map-dock" class="map-dock" role="toolbar" aria-label="跨年玩法控制岛">
+          <button id="dock-loc" class="dock-btn" type="button" aria-label="选择或查看我的地点" title="我的跨年地点"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="dock-loc-name">选地点</span></button>
+          <button id="dock-fire" class="dock-btn is-primary" type="button" aria-label="在当前位置放烟花" title="放一朵烟花"><svg viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M18.4 5.6l-3.5 3.5M9.1 14.9l-3.5 3.5"/></svg><span>放烟花</span></button>
+          <button id="dock-draw" class="dock-btn" type="button" aria-label="亲手画一朵烟花" title="亲手画一朵烟花"><svg viewBox="0 0 24 24"><path d="M3 17c3-7 6-10 9-6s5 1 9-7"/></svg><span>画烟花</span></button>
+          <button id="dock-lantern" class="dock-btn" type="button" aria-label="放孔明灯写心愿" title="放孔明灯写心愿"><svg viewBox="0 0 24 24"><path d="M9 4h6M8.2 4.6c-1.8 2.2-2.2 5-2.2 6.6 0 2.6.7 4.6 1.4 5.8h9.2c.7-1.2 1.4-3.2 1.4-5.8 0-1.6-.4-4.4-2.2-6.6M9.6 17h4.8M12 17v3.6"/></svg><span>孔明灯</span></button>
+          <button id="dock-pal" class="dock-btn" type="button" aria-label="照片取色花火与两岸回应" title="照片取色花火"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg><span>取色花火</span></button>
+          <button id="dock-arc" class="dock-btn" type="button" aria-label="乡愁双城金线连线" title="乡愁双城连线"><svg viewBox="0 0 24 24"><path d="M4 17c4-9 12-9 16 0"/><circle cx="4" cy="17" r="2"/><circle cx="20" cy="17" r="2"/></svg><span>乡愁连线</span></button>
+          <button id="dock-room" class="dock-btn" type="button" aria-label="创建或加入同屏等零点房间" title="同屏等零点房间"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.5 6.5a8 8 0 000 11M17.5 6.5a8 8 0 010 11"/></svg><span>等零点</span></button>
+          <button id="dock-zen" class="dock-btn" type="button" aria-pressed="false" aria-label="切换全屏沉浸看地图" title="隐藏所有悬浮面板，只看地图"><span>⛶</span><span id="dock-zen-label">沉浸</span></button>
+        </div>
+      <button id="map-note-toggle" class="map-note-toggle" type="button">查看地图说明</button>
+      <div class="dm-dock" id="dm-dock">
+        <button id="danmaku-toggle" class="danmaku-toggle" type="button" aria-pressed="true" aria-label="关闭弹幕" title="关闭弹幕"><span class="dm-badge" aria-hidden="true">弹</span><span id="danmaku-state">弹幕 开</span></button>
+        <button id="danmaku-settings-btn" class="dm-gear" type="button" aria-label="弹幕设置" title="弹幕设置" aria-expanded="false" aria-controls="dm-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span class="dm-gear-label">调节</span></button>
+      </div>
+      <div class="map-legend"><span class="legend-item"><i class="legend-dot"></i>烟花</span><span class="legend-item"><i class="legend-dot is-share"></i>留言气泡</span><span class="legend-item"><i class="legend-line"></i>点地区进入</span></div>
+      <button id="data-badge" class="data-badge" type="button" aria-haspopup="dialog" aria-controls="data-modal"></button>
+    </main>
+
+    <aside id="location-panel" aria-label="当前跨年地点" style="overflow-y:auto;overscroll-behavior:contain">
+      <button id="loc-sheet-close" class="sheet-close" type="button" aria-label="关闭地点面板">×</button>
+      <section class="place-head">
+        <div class="location-heading">
+          <h2>我的地点</h2>
+          <div class="location-heading-actions"><button id="btn-copy-place" class="text-button" type="button" hidden>复制链接</button><button id="btn-clear-place" class="text-button" type="button" hidden>取消地点</button><button id="btn-change-location" class="text-button" type="button">更换地点</button></div>
+        </div>
+        <h1 id="place-name" class="place-name" data-size="xl">全国</h1>
+        <div id="place-crumb" class="place-crumb">选此刻所在的城市，或者老家</div>
+        <div id="place-meta" class="place-meta"></div>
+        <span id="lit-pill" class="lit-pill" hidden></span>
+      </section>
+      <div id="culture-card" class="culture-card" aria-label="家乡文化名片"></div>
+      <button id="btn-stamps" class="stamp-chip" type="button"><span class="sc-seal" aria-hidden="true">印</span><span class="sc-main"><b id="stamp-progress">已点亮 0 / 34 省</b><i>点亮中国 · 集章册</i></span><span class="sc-arrow" aria-hidden="true">›</span></button>
+      <div class="place-stats">
+        <div class="stat-block"><span id="stat-fire" class="stat-value">0</span><span class="stat-label">朵烟花</span></div>
+        <div class="stat-block"><span id="stat-share" class="stat-value">0</span><span class="stat-label">条留言</span></div>
+      </div>
+      <div class="place-actions">
+        <button id="btn-fire" class="btn btn-primary" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M18.4 5.6l-3.5 3.5M9.1 14.9l-3.5 3.5"/></svg><span id="fire-label">选择跨年地点</span></button>
+        <button id="btn-share-open" class="btn btn-secondary" type="button"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 14v6h14v-6"/></svg>写祝福 / 传照片</button>
+        <button id="btn-sub" class="btn btn-quiet" type="button" hidden>选到街道 / 村</button>
+        <button id="btn-enter" class="btn btn-secondary" type="button" hidden>进入下一级</button>
+        
+      </div>
+<button id="me-banner" class="v54-me-banner" type="button" aria-label="打开我的个人主页与改名"><span class="v54-mb-ava" id="me-banner-ava" aria-hidden="true">灯</span><span class="v54-mb-txt"><b id="me-banner-name">我的跨年名片</b><small id="me-banner-sub">改昵称 · 领专属钥匙 · 加好友一起玩</small></span><span class="v54-mb-arrow" aria-hidden="true">›</span></button>
+      <div class="v52-drawer-cities">
+        <div class="v52-dc-head"><span>热门城市 · 一键飞抵</span><span>更多城市直接搜上方搜索框</span></div>
+        <div id="v52-dc-grid" class="v52-dc-grid"></div>
+      </div>
+      <div class="v46-sub" style="margin:10px 0 4px;font-weight:700;color:#f3cf86;letter-spacing:.06em">山河玩法 · 一点即达</div>
+      <div class="v46-tile-grid">
+        <button id="btn-draw-fire" class="v46-tile" type="button"><svg viewBox="0 0 24 24"><path d="M3 17c3-7 6-10 9-6s5 1 9-7"/></svg><span>画烟花</span></button>
+        <button id="btn-pal-fire" class="v46-tile" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/></svg><span>照片取色</span></button>
+        <button id="btn-arc-link" class="v46-tile" type="button"><svg viewBox="0 0 24 24"><path d="M4 17c4-9 12-9 16 0"/><circle cx="4" cy="17" r="1.8"/><circle cx="20" cy="17" r="1.8"/></svg><span>乡愁连线</span></button>
+        <button id="btn-room" class="v46-tile" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.5 6.5a8 8 0 000 11M17.5 6.5a8 8 0 010 11"/></svg><span>零点房间</span></button>
+        <button id="btn-lantern" class="v46-tile" type="button"><svg viewBox="0 0 24 24"><path d="M9 4h6M8.2 4.6c-1.8 2.2-2.2 5-2.2 6.6 0 2.6.7 4.6 1.4 5.8h9.2c.7-1.2 1.4-3.2 1.4-5.8 0-1.6-.4-4.4-2.2-6.6M9.6 17h4.8M12 17v3.6"/></svg><span>孔明灯</span></button>
+        <button id="btn-name-fire" class="v46-tile" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg><span>名字烟花</span></button>
+        <button id="btn-letterbox" class="v46-tile" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>匿名信箱</span><span id="letter-badge" class="letter-badge" hidden></span></button>
+        <button id="btn-cheer" class="v46-tile" type="button"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><span>公屏祝福</span></button>
+        <button id="btn-fortune" class="v46-tile" type="button"><svg viewBox="0 0 24 24"><path d="M8 3.5h8l1 3H7zM7.5 6.5h9V19a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 19zM10 10h4M10 13h4"/></svg><span>新年签</span></button>
+      </div>
+      <div id="heat-rank" style="margin-top:10px"><div class="hr-head"><span>今夜热力 · 省份排行</span><span>点击飞抵 ›</span></div><div id="heat-rank-list" class="hr-list"></div></div>
+      <p class="location-note">随便逛，浏览地图不会自动放烟花。</p>
+      <div class="location-bottom"><button id="btn-show" class="preview-button" type="button"><svg viewBox="0 0 24 24"><path d="m12 3 2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>先看看零点烟花</button></div>
+    </aside>
+
+    <aside id="feed-panel" aria-label="跨年留言">
+      <div class="feed-head">
+        <div class="feed-title-row"><h2>跨年留言</h2><button id="feed-close" class="feed-close" type="button" aria-label="关闭留言">×</button></div>
+        <div id="share-scope" class="share-scope">全国</div>
+        <div class="feed-filters"><button id="sf-all" class="filter-btn active" type="button" aria-pressed="true">全部</button><button id="sf-photo" class="filter-btn" type="button" aria-pressed="false">有照片</button><button id="near-feed" class="filter-btn" type="button" aria-pressed="false" title="按你的定位与留言地点的近似距离排序">离我最近</button><button id="share-view-all" class="view-all" type="button">看全国留言</button></div>
+      </div>
+      <div id="share-list" class="share-list"></div>
+      <div class="feed-foot"><button id="feed-share" class="btn btn-secondary" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>我也留一条</button></div>
+    </aside>
+    <div id="lamp-guide" class="lamp-guide"><div id="lamp-bubble" class="lamp-bubble" role="status"></div><button id="lamp-btn" class="lamp-btn" type="button" aria-label="跨年搭子小灯宝"><img src="数据/brand/emblem.webp" alt=""></button></div>
+
+    <button id="feed-scrim" class="feed-scrim" type="button" aria-label="关闭留言"></button>
+
+    <section id="dm-panel" class="dm-panel" hidden aria-label="弹幕设置">
+      <div class="dm-panel-head"><b>弹幕调节</b><button id="dm-panel-close" class="dm-panel-close" type="button" aria-label="关闭弹幕设置">×</button></div>
+      <div class="dm-row"><span class="dm-label">出现位置</span><div class="dm-seg" role="group" aria-label="弹幕出现位置"><button type="button" data-dm-group="zone" data-dm-value="top">顶部</button><button type="button" data-dm-group="zone" data-dm-value="full">全屏</button><button type="button" data-dm-group="zone" data-dm-value="mid">中部</button><button type="button" data-dm-group="zone" data-dm-value="bottom">底部</button></div></div>
+      <div class="dm-row"><span class="dm-label">滚动速度</span><div class="dm-seg" role="group" aria-label="弹幕滚动速度"><button type="button" data-dm-group="speed" data-dm-value="slow">慢</button><button type="button" data-dm-group="speed" data-dm-value="normal">标准</button><button type="button" data-dm-group="speed" data-dm-value="fast">快</button></div></div>
+      <div class="dm-row"><span class="dm-label">字号大小</span><div class="dm-seg" role="group" aria-label="弹幕字号"><button type="button" data-dm-group="size" data-dm-value="small">小</button><button type="button" data-dm-group="size" data-dm-value="normal">中</button><button type="button" data-dm-group="size" data-dm-value="large">大</button></div></div>
+      <div class="dm-row"><span class="dm-label">弹幕密度</span><div class="dm-seg" role="group" aria-label="弹幕密度"><button type="button" data-dm-group="density" data-dm-value="low">稀疏</button><button type="button" data-dm-group="density" data-dm-value="normal">适中</button><button type="button" data-dm-group="density" data-dm-value="high">热闹</button></div></div>
+      <div class="dm-row dm-row-op"><span class="dm-label">不透明度</span><input id="dm-opacity" type="range" min="30" max="100" step="5" value="95" aria-label="弹幕不透明度"><output id="dm-opacity-val">95%</output></div>
+      <div class="dm-panel-foot"><button id="dm-reset" class="dm-mini" type="button">恢复默认</button><button id="dm-test" class="dm-mini dm-mini-go" type="button">发一条试试</button></div>
+      <p class="dm-tip">零点烟花秀期间弹幕强制开启，以上样式设置依然生效。</p>
+    </section>
+  </div>
+
+  <nav id="mobile-actions" aria-label="跨年操作">
+    <button id="mobile-place" class="btn btn-secondary mobile-place-button" type="button" aria-label="我的地点与全部玩法"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.8" y="3.8" width="6.6" height="6.6" rx="1.8"/><rect x="13.6" y="3.8" width="6.6" height="6.6" rx="1.8"/><rect x="3.8" y="13.6" width="6.6" height="6.6" rx="1.8"/><rect x="13.6" y="13.6" width="6.6" height="6.6" rx="1.8"/></svg><span>玩法</span></button>
+    <button id="mobile-lantern" class="btn btn-secondary" type="button" aria-label="放孔明灯写心愿"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6M8.2 4.6c-1.8 2.2-2.2 5-2.2 6.6 0 2.6.7 4.6 1.4 5.8h9.2c.7-1.2 1.4-3.2 1.4-5.8 0-1.6-.4-4.4-2.2-6.6M9.6 17h4.8M12 17v3.6"/></svg><span>孔明灯</span></button>
+    <button id="mobile-fire" class="btn btn-primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M18.4 5.6l-3.5 3.5M9.1 14.9l-3.5 3.5"/></svg><span id="mobile-fire-label">选地点</span></button>
+    <button id="mobile-share" class="btn btn-secondary mobile-share-button" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 14v6h14v-6"/></svg><span>写祝福</span></button>
+    <button id="mobile-feed" class="btn mobile-feed-button" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg><span>动态</span></button>
+  </nav>
+  <div id="v50-cities" hidden aria-hidden="true"></div>
+</div>
+
+
+
+<div id="final-count" class="final-count" hidden aria-hidden="true"><div class="fc-num">10</div><div class="fc-tip">2027 即将到来</div></div>
+<div id="zero-banner" class="zero-banner" hidden aria-hidden="true"><img class="zero-sheep" src="assets/brand/bg-0.jpg" alt=""><div class="zb-year">2027</div><div class="zb-title">新年快乐</div><div class="zb-sub">零点已到 · 愿你所念皆如愿</div></div>
+
+<div id="location-modal" class="modal" hidden><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="location-title"><div class="modal-head"><div><h2 id="location-title">选一个地点</h2><p>先选到区县，街道和村可以进去后再慢慢选。</p></div><button id="location-close" class="modal-close" type="button" aria-label="关闭">×</button></div><div class="location-selects"><label>省份<select id="lp-province" class="form-select"></select></label><label>城市<select id="lp-city" class="form-select"></select></label><label>区县<select id="lp-district" class="form-select"></select></label></div><p class="location-help">确认后地图会到这里。想精确到街道、村或社区，再点一下区县就行。</p><div class="modal-actions"><button id="lp-clear" class="btn btn-quiet" type="button">清除地点</button><button id="lp-cancel" class="btn btn-secondary" type="button">关闭</button><button id="lp-confirm" class="btn btn-primary" type="button">就选这里</button></div></section></div>
+
+<div id="share-modal" class="modal" hidden><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="share-title"><div class="modal-head"><div><h2 id="share-title">留一条跨年记录</h2><p>一句话或一张照片，留在这个地点。</p></div><button id="share-close" class="modal-close" type="button" aria-label="关闭">×</button></div><div id="form-target" class="form-target"></div><label class="field-label" for="f-author">署名（可不填）</label><input id="f-author" class="form-input" maxlength="12" autocomplete="nickname" placeholder="怎么称呼你"><label class="field-label" for="f-text">想说的话</label><textarea id="f-text" class="form-textarea" maxlength="180" placeholder="新的一年，愿……"></textarea><div class="form-row"><button id="pick-photo" class="btn btn-secondary btn-small" type="button">加一张照片</button><span id="char-count" class="char-count">0 / 180</span></div><input id="photo" type="file" accept="image/*" hidden><div id="photo-row" class="photo-picker" hidden><img id="photo-preview" class="photo-preview" alt="待发布照片预览"><button id="photo-remove" class="photo-remove" type="button">移除照片</button></div><div class="modal-actions"><button id="share-cancel" class="btn btn-secondary" type="button">取消</button><button id="share-submit" class="btn btn-primary" type="button">发布留言</button></div></section></div>
+
+<div id="sub-modal" class="modal" hidden><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="sub-title"><div class="modal-head"><div><h2 id="sub-title">乡镇 / 街道 <span id="sub-count" class="sub-count"></span></h2><p>先选择街道，再继续选择村或社区；也可以直接停在当前层级。</p></div><button id="sub-close" class="modal-close" type="button" aria-label="关闭">×</button></div><div class="sub-search-wrap"><input id="sub-search" class="form-input" type="search" placeholder="筛选乡镇 / 街道名称"><button id="sub-clear" class="sub-clear" type="button" aria-label="清空筛选">×</button></div><div id="street-list" class="chip-list"></div><div id="village-wrap" hidden><button id="btn-back-streets" class="text-button" type="button">返回街道列表</button><div id="village-title" class="village-title"></div><div id="village-list" class="chip-list"></div></div></section></div>
+
+<div id="data-modal" class="modal" hidden><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="data-title"><div class="modal-head"><div><h2 id="data-title">地图数据说明</h2><p>哪些地方有边界，哪些用坐标点位。</p></div><button id="data-close" class="modal-close" type="button" aria-label="关闭">×</button></div><div class="data-about"><p id="data-detail"></p><p>省、市、区县使用真实行政边界。乡镇、街道和村使用真实名称与坐标点位，不画边界。</p><p class="data-note">数据来源：DataV.GeoAtlas、china-division、china_area_mysql。<br>标注“示例”的留言是演示内容；你发布的留言和照片只保存在当前浏览器。<br>烟花为自绘粒子引擎；Grand Fireworks JS（MIT）与许可文件随项目保留，当前未启用。距离按公开地点坐标估算，不上传你的定位。<br>定位只用设备真实定位（GPS / Wi-Fi），不采用 IP 或 VPN 出口位置；境外定位会被拒绝。</p></div><div class="modal-actions"><button id="data-close-bottom" class="btn btn-primary" type="button">知道了</button></div></section></div>
+
+<div id="lantern-modal" class="modal" hidden><section class="modal-panel lantern-panel" role="dialog" aria-modal="true" aria-labelledby="lantern-title"><div class="modal-head"><div><h2 id="lantern-title">放一盏孔明灯</h2><p>把心愿写在灯上，让它从你的地点缓缓升空。</p></div><button id="lantern-close" class="modal-close" type="button" aria-label="关闭">×</button></div><div id="lantern-target" class="form-target"></div><label class="field-label" for="lantern-text">灯上的心愿</label><textarea id="lantern-text" class="form-textarea lantern-input" maxlength="36" placeholder="愿家人平安，岁岁常欢愉"></textarea><div class="form-row"><span class="lantern-hint">心愿也会化作一条弹幕划过夜空</span><span id="lantern-count" class="char-count">0 / 36</span></div><div class="modal-actions"><button id="lantern-cancel" class="btn btn-secondary" type="button">取消</button><button id="lantern-submit" class="btn btn-primary" type="button">放飞孔明灯</button></div></section></div>
+
+<div id="fortune-modal" class="modal" hidden><section class="modal-panel fortune-panel" role="dialog" aria-modal="true" aria-labelledby="fortune-title"><div class="modal-head"><div><h2 id="fortune-title">摇一支新年签</h2><p>古有岁首求签，讨一个新年好彩头。</p></div><button id="fortune-x" class="modal-close" type="button" aria-label="关闭" onclick="document.getElementById('fortune-close').click()">×</button></div><div id="fortune-stage" class="fortune-stage"></div><div class="modal-actions"><button id="fortune-again" class="btn btn-secondary" type="button" hidden>再摇一次</button><button id="fortune-close" class="btn btn-primary" type="button">收下这支签</button></div></section></div>
+
+<div id="stamp-modal" class="modal" hidden><section class="modal-panel stamp-panel" role="dialog" aria-modal="true" aria-labelledby="stamp-title"><div class="modal-head"><div><h2 id="stamp-title">点亮中国 · 集章册</h2><p>每到一个省份放烟花或许愿，就盖下一枚朱砂印。</p></div><button id="stamp-close" class="modal-close" type="button" aria-label="关闭">×</button></div><div id="stamp-summary" class="stamp-summary"></div><div id="stamp-grid" class="stamp-grid"></div><div class="modal-actions stamp-actions"><button id="stamp-poster-btn" class="btn btn-secondary" type="button">生成跨年海报</button><button id="stamp-go" class="btn btn-primary" type="button">继续点亮</button></div><div id="poster-wrap" class="poster-wrap" hidden><img id="poster-img" alt="我的跨年地图 2027 战绩海报"><a id="poster-download" class="btn btn-primary" download="跨年地图2027.png">保存海报</a></div></section></div>
+
+<div id="letter-modal" class="modal" hidden><section class="modal-panel letter-panel" role="dialog" aria-modal="true" aria-labelledby="letter-title"><div class="modal-head"><div><h2 id="letter-title">匿名跨年信箱</h2><p id="letter-sub">让朋友匿名写一句话，等到零点那一天再打开。</p></div><button id="letter-close" class="modal-close" type="button" aria-label="关闭">×</button></div><div id="letter-stage" class="letter-stage"></div></section></div>
+
+<img id="emblem-src" src="数据/brand/emblem.webp" alt="" hidden>
+<img id="sheep-src" src="数据/brand/sheep.webp" alt="" hidden>
+<img id="poster-bg" src="assets/brand/bg-1.jpg" alt="" hidden>
+<div id="name-modal" class="modal" hidden><section class="modal-panel name-panel" role="dialog" aria-modal="true" aria-labelledby="name-title"><div class="modal-head"><div><h2 id="name-title">名字烟花 · 专属祝福</h2><p>烟花在夜空拼出 TA 的名字或一句话，生成专属链接送给 TA。</p></div><button id="name-close" class="modal-close" type="button" aria-label="关闭">×</button></div><label class="field-label" for="name-input">名字或短句（1–8 个字）</label><input id="name-input" class="form-input" maxlength="8" placeholder="例如：小美 / 老爸 / 2027" value=""><div class="name-presets"><button type="button" data-np="2027">2027</button><button type="button" data-np="新年快乐">新年快乐</button><button type="button" data-np="羊年大吉">羊年大吉</button><button type="button" data-np="平安喜乐">平安喜乐</button></div><div class="modal-actions"><button id="name-share" class="btn btn-secondary" type="button">生成专属链接</button><button id="name-launch" class="btn btn-primary" type="button">放名字烟花</button></div></section></div>
+
+<div id="cheer-modal" class="modal" hidden><section class="modal-panel cheer-panel" role="dialog" aria-modal="true" aria-labelledby="cheer-title"><div class="modal-head"><div><h2 id="cheer-title">全国公屏 · 一起跨年</h2><p>在这里写下祝福，所有打开网站的人都会看到；也会化作弹幕和烟花。</p></div><button id="cheer-close" class="modal-close" type="button" aria-label="关闭">×</button></div><div class="cheer-input-row"><input id="cheer-name" class="form-input cheer-name" maxlength="10" placeholder="昵称（可空）"><input id="cheer-input" class="form-input cheer-msg" maxlength="36" placeholder="说一句新年祝福…"><button id="cheer-send" class="btn btn-primary" type="button">发送</button></div><div id="cheer-list" class="cheer-list"></div></section></div>
+
+<div id="lightbox" class="lightbox" hidden><button id="lb-close" class="lightbox-close" type="button" aria-label="关闭照片">×</button><img id="lb-img" alt="分享照片大图"><div id="lb-cap" class="lightbox-cap"></div></div>
+
+<button id="room-pill" class="room-pill" type="button" hidden aria-label="查看当前零点房间"><span class="rp-dot"></span><span id="room-pill-text">零点房间</span></button>
+<button id="zen-exit" type="button" hidden>退出沉浸 · 恢复面板</button>
+
+<div id="draw-modal" class="modal" hidden><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="draw-title">
+  <div class="modal-head"><div><h2 id="draw-title">画一朵烟花 · 把心意画在夜空</h2><p>用手指或鼠标画出轨迹，或点一个预设形状，烟花会按你画的样子在地图上绽放。</p></div><button id="draw-close" class="modal-close" type="button" aria-label="关闭画烟花">×</button></div>
+  <p class="v46-sub">参考「指尖花火」手绘玩法：轨迹会变成约 230 颗明珠火星，定格 3 秒再缓缓飘落。画一颗爱心送给想念的人吧。</p>
+  <div class="draw-stage"><canvas id="draw-canvas" aria-label="手绘烟花轨迹画布"></canvas></div>
+  <div class="draw-presets">
+    <button type="button" class="draw-preset" data-draw-preset="heart">♥ 绽放爱心</button>
+    <button type="button" class="draw-preset" data-draw-preset="star">★ 绽放五角星</button>
+    <button type="button" class="draw-preset" data-draw-preset="circle">◎ 绽放圆月</button>
+    <button type="button" class="draw-preset" data-draw-preset="2027">2027 像素字烟花</button>
+  </div>
+  <div id="draw-colors" class="draw-colors" aria-label="选择烟花颜色">
+    <button type="button" class="draw-color is-on" data-color="#f3cf86" style="background:#f3cf86" aria-label="泥金色烟花"></button>
+    <button type="button" class="draw-color" data-color="#e83c3c" style="background:#e83c3c" aria-label="朱砂红烟花"></button>
+    <button type="button" class="draw-color" data-color="#f26b8a" style="background:#f26b8a" aria-label="胭脂粉烟花"></button>
+    <button type="button" class="draw-color" data-color="#2ab7a9" style="background:#2ab7a9" aria-label="青瓷绿烟花"></button>
+    <button type="button" class="draw-color" data-color="#f4a83b" style="background:#f4a83b" aria-label="琥珀橙烟花"></button>
+    <button type="button" class="draw-color" data-color="#9b6bff" style="background:#9b6bff" aria-label="紫檀烟花"></button>
+  </div>
+  <div class="modal-actions"><button id="draw-launch" class="btn btn-primary" type="button">把我的轨迹放到夜空</button><button id="draw-clear" class="btn btn-secondary" type="button">清空重画</button></div>
+</section></div>
+
+<div id="pal-modal" class="modal" hidden><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="pal-title">
+  <div class="modal-head"><div><h2 id="pal-title">照片取色花火 · 对岸回应</h2><p>从一张年度照片里提取 5 种中国色，做成定制烟花，再生成一张跨年纪念票根。</p></div><button id="pal-close" class="modal-close" type="button" aria-label="关闭取色花火">×</button></div>
+  <div class="pal-top">
+    <div class="pal-thumb-wrap"><img id="pal-thumb" alt="取色照片缩略图" hidden><span id="pal-thumb-ph" style="font-size:12px;color:rgba(255,230,180,.7);text-align:center;padding:8px">年度照片<br>色彩样本</span></div>
+    <div>
+      <p id="pal-desc" class="v46-sub" style="margin:0 0 10px">点下方「选一张照片」，在浏览器本地提取主色（照片不会上传服务器），或先体验四组东方传统色卡。</p>
+      <label for="pal-photo" class="v46-pill-btn" style="display:inline-flex;align-items:center;cursor:pointer">选一张照片取色</label>
+      <input id="pal-photo" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden" aria-label="选择一张年度照片提取颜色">
+      <div id="pal-presets" class="pal-presets">
+        <button type="button" class="pal-preset is-on" data-pal-idx="0">故宫朱砂</button>
+        <button type="button" class="pal-preset" data-pal-idx="1">青绿江山</button>
+        <button type="button" class="pal-preset" data-pal-idx="2">敦煌飞天</button>
+        <button type="button" class="pal-preset" data-pal-idx="3">江南烟雨</button>
+      </div>
+    </div>
+  </div>
+  <div id="pal-swatches" aria-label="提取的五色色卡"></div>
+  <div class="modal-actions" style="flex-wrap:wrap;gap:8px">
+    <button id="pal-play" class="btn btn-primary" type="button">今夜绽放</button>
+    <button id="pal-echo" class="btn btn-secondary" type="button">对岸回应</button>
+    <button id="pal-ticket" class="btn btn-secondary" type="button">生成纪念票根</button>
+    <button id="pal-share" class="btn btn-quiet" type="button">分享这组花火</button>
+  </div>
+  <p class="v46-sub" style="margin-bottom:0">小提示：点了绽放或回应后，面板会缩小漂在底部，你可以一边看烟花一边回放或生成票根。</p>
+</section></div>
+
+<div id="arc-modal" class="modal" hidden><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="arc-title">
+  <div class="modal-head"><div><h2 id="arc-title">乡愁连线 · 两地共赴一场烟花</h2><p>选你现在落脚的城市和老家所在的城市，在地图上拉一条金线，让两岸烟花隔空呼应。</p></div><button id="arc-close" class="modal-close" type="button" aria-label="关闭乡愁连线">×</button></div>
+  <div class="v46-grid2" style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:8px">
+    <div style="flex:1;min-width:120px"><label class="v46-label" for="arc-from">我所在的城市</label><select id="arc-from"></select></div>
+    <button id="arc-swap" class="v46-pill-btn" type="button" aria-label="交换起点和终点城市" title="交换起点和终点">⇄</button>
+    <div style="flex:1;min-width:120px"><label class="v46-label" for="arc-to">想念的城市 / 老家</label><select id="arc-to"></select></div>
+  </div>
+  <div id="arc-summary"><span id="arc-meta">成都 ↔ 北京 · 计算距离中</span></div>
+  <div class="modal-actions" style="flex-wrap:wrap;gap:8px">
+    <button id="arc-show" class="btn btn-primary" type="button">点亮双城金线</button>
+    <button id="arc-both-fire" class="btn btn-secondary" type="button">双城同时放烟花</button>
+    <button id="arc-share" class="btn btn-quiet" type="button">把连线发给 TA</button>
+  </div>
+  <p class="v46-sub" style="margin-bottom:0">朋友打开你分享的链接，地图会自动拉近这两座城并绽放双城烟花。</p>
+</section></div>
+
+<div id="room-modal" class="modal" hidden><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="room-title">
+  <div class="modal-head"><div><h2 id="room-title">同屏等零点 · 一起倒数</h2><p>开一间专属跨年房间，把邀请链接发给朋友；大家发的祝福会实时变成彼此屏幕上的烟花。</p></div><button id="room-close" class="modal-close" type="button" aria-label="关闭同屏等零点">×</button></div>
+  <div id="room-entry">
+    <div class="v46-row" style="margin:6px 0 18px"><button id="room-create" class="btn btn-primary" type="button">创建我的零点房间</button></div>
+    <div class="v46-label">或输入朋友给你的 6 位房间号</div>
+    <div class="v46-row" style="flex-wrap:nowrap"><input id="room-code-input" type="text" maxlength="12" placeholder="例如 8K2P6Q" aria-label="输入房间号" style="flex:1"><button id="room-join" class="v46-pill-btn" type="button">加入房间</button></div>
+  </div>
+  <div id="room-box" hidden>
+    <div style="text-align:center;font-size:12px;color:rgba(255,230,180,.75)">当前零点房间号（发给朋友即可加入）</div>
+    <div class="room-code-big" id="room-code-label">------</div>
+    <p id="room-status" class="v46-sub" style="text-align:center;margin:0 0 8px">正在同步…</p>
+    <div id="room-online-bar" class="v54-room-online" hidden><span class="v54-on-dot" aria-hidden="true"></span><span id="room-online-text">本房间实时同步中</span></div>
+<div id="room-fx-row" class="v54-room-fx-row" hidden>
+  <button id="room-btn-cd" type="button">一起倒数10秒</button>
+  <button id="room-btn-love" type="button">撒爱心烟花</button>
+  <button id="room-btn-gold" type="button">金色瀑布</button>
+</div>
+    <div id="room-msg-row"><input id="room-msg" type="text" maxlength="36" placeholder="写一句零点祝福，比如：明年也要一起过！" aria-label="房间祝福内容"><button id="room-send" class="btn btn-primary" type="button">放进烟花</button></div>
+    <div id="room-list" aria-label="房间祝福列表"></div>
+    <div class="modal-actions" style="flex-wrap:wrap;gap:8px;margin-top:14px">
+      <button id="room-copy" class="btn btn-secondary" type="button">复制房间链接</button>
+      <button id="room-invite" class="btn btn-secondary" type="button">生成零点邀约卡</button>
+      <button id="room-leave" class="btn btn-quiet" type="button">离开房间</button>
+    </div>
+  </div>
+</section></div>
+
+<div id="ticket-modal" class="modal" hidden><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="ticket-title">
+  <div class="modal-head"><div><h2 id="ticket-title">2027 跨年纪念票根</h2><p>专属编号、五色色卡与节气朱印，留作今年跨年的纪念。</p></div><button id="ticket-close" class="modal-close" type="button" aria-label="关闭纪念票根">×</button></div>
+  <canvas id="ticket-canvas" width="750" height="1180" aria-label="跨年纪念票根图"></canvas>
+  <div class="modal-actions"><button id="ticket-download" class="btn btn-primary" type="button">下载票根 PNG</button></div>
+</section></div>
+
+<div id="me-modal" class="modal v54-modal" hidden>
+  <section class="modal-panel v54-me-panel" role="dialog" aria-modal="true" aria-labelledby="me-title">
+    <div class="modal-head v54-me-head">
+      <div><h2 id="me-title">我的</h2><p class="v54-sub-p">属于自己的跨年小天地 · 名字、好友与专属钥匙</p></div>
+      <div class="v54-head-acts"><span id="me-state-pill" class="v54-state-pill">未登入</span><button id="me-close" class="modal-close" type="button" aria-label="关闭我的页面">×</button></div>
+    </div>
+
+    <section class="v54-card v54-id-card" aria-label="个人名片">
+      <div class="v54-id-top">
+        <div id="me-big-ava" class="v54-big-ava" aria-hidden="true">灯</div>
+        <div class="v54-id-info">
+          <div class="v54-hello-line"><b id="me-hello-name">未登入的朋友</b><span id="me-vip-tag" class="v54-vip-tag" hidden>尊享会员</span></div>
+          <div class="v54-uid-line">烟花号 <b id="me-uid-text">生成钥匙后获得</b></div>          <div class="v54-uid-acts">
+            <button id="me-copy-uid" class="v54-chip-btn" type="button">复制烟花号</button>
+            <button id="me-share-invite" class="v54-chip-btn" type="button">复制加好友链接</button>
+          </div>
+        </div>
+      </div>
+      <label class="v54-lab" for="me-name-input">我的名字</label>
+      <div class="v54-name-row">
+        <input id="me-name-input" class="v54-input" type="text" maxlength="12" placeholder="给自己起个好听的名字" autocomplete="off">
+        <button id="me-save-profile" class="v54-btn-primary" type="button">保存资料</button>
+      </div>
+      <label class="v54-lab" for="me-bio-input">我的签名</label>
+      <input id="me-bio-input" class="v54-input" type="text" maxlength="28" placeholder="写一句跨年心愿或个性签名（28字内）" autocomplete="off">
+      <div class="v54-lab">挑一枚头像印章</div>
+      <div id="me-ava-grid" class="v54-ava-grid" role="group" aria-label="选择头像印章">
+        <button type="button" class="v54-ava-btn is-on" data-ava="lantern" aria-label="灯笼印章">灯</button>
+        <button type="button" class="v54-ava-btn" data-ava="horse" aria-label="骏马印章">马</button>
+        <button type="button" class="v54-ava-btn" data-ava="sheep" aria-label="小羊印章">羊</button>
+        <button type="button" class="v54-ava-btn" data-ava="fire" aria-label="烟花印章">焰</button>
+        <button type="button" class="v54-ava-btn" data-ava="star" aria-label="星星印章">星</button>
+        <button type="button" class="v54-ava-btn" data-ava="heart" aria-label="爱心印章">心</button>
+        <button type="button" class="v54-ava-btn" data-ava="coin" aria-label="财运印章">财</button>
+        <button type="button" class="v54-ava-btn" data-ava="peach" aria-label="桃花印章">桃</button>
+      </div>
+    </section>
+
+    <section class="v54-card" aria-label="本周来访打卡">
+      <div class="v54-card-title">本周来访 · <span id="me-streak-text">连续 0 天</span></div>
+      <div id="me-week-row" class="v54-week-row" aria-label="周一到周日来访记录">
+        <span class="v54-day">一</span><span class="v54-day">二</span><span class="v54-day">三</span><span class="v54-day">四</span><span class="v54-day">五</span><span class="v54-day">六</span><span class="v54-day">日</span>
+      </div>
+      <p class="v54-tip">登录后每天第一次回来会自动点亮今天的圆点，数据跟着钥匙走。</p>
+    </section>
+
+    <section class="v54-card v54-key-card" aria-label="钥匙登入">
+      <div id="me-key-out">
+        <h3 class="v54-card-h">登入，保存你的数据</h3>
+        <p class="v54-desc">不需要手机号，也不用记密码。一把属于你的「钥匙」就是你的账号：把钥匙存好，换手机时用它登入就能找回好友和数据。</p>
+        <button id="me-gen-key" class="v54-gen-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M17 12v4M20 12v3"/></svg><span>还没有钥匙？生成一把</span></button>
+        <div class="v54-divider"><span>已有钥匙，用钥匙登入</span></div>
+        <div class="v54-login-row">
+          <input id="me-key-input" class="v54-mono-input" type="text" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="35C7-5HP5-RBG2-ZQ..." aria-label="输入你的钥匙">
+          <button id="me-login-btn" class="v54-btn-primary" type="button">登入</button>
+        </div>
+        <p id="me-logout-state" class="v54-state-text">已退出登入 / 当前未登入</p>
+      </div>
+      <div id="me-key-in" hidden>
+        <div class="v54-in-top"><span class="v54-key-ok">已登入</span><button id="me-logout-btn" class="v54-link-btn" type="button">退出登入</button></div>
+        <div id="me-key-mask" class="v54-key-box">••••-••••-••••-••••-••••</div>
+        <div class="v54-3btn-row">
+          <button id="me-key-toggle" class="v54-soft-btn" type="button">显示钥匙</button>
+          <button id="me-key-copy" class="v54-soft-btn" type="button">复制</button>
+          <button id="me-key-rotate" class="v54-soft-btn" type="button">换一把钥匙</button>
+        </div>
+        <p class="v54-tip">存好这把钥匙，换手机时用它登入。服务器只存加密哈希，任何人都无法从数据库反推你的钥匙。</p>
+      </div>
+    </section>
+
+    <section class="v54-card v54-vip-card" aria-label="卡密兑换会员">
+      <h3 class="v54-card-h">卡密兑换 · 尊享特权</h3>
+      <div id="me-vip-banner" class="v54-vip-banner" hidden></div>
+      <div class="v54-login-row">
+        <input id="me-card-input" class="v54-mono-input" type="text" maxlength="28" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="输入卡密 KN27-..." aria-label="输入卡密">
+        <button id="me-card-btn" class="v54-btn-primary" type="button">兑换</button>
+      </div>
+      <div class="v54-perk-grid">
+        <span><i></i>皇冠金标与名片金框</span>
+        <span><i></i>专属金喜烟花礼花</span>
+        <span><i></i>房间发起全员齐放</span>
+        <span><i></i>天数可多张累加</span>
+      </div>
+    </section>
+
+    <section class="v54-card v54-soc-card" aria-label="好友与互动">
+      <div class="v54-privacy-row">
+        <div><b>陌生人也能给我送祝福</b><small>关闭后，只有好友才能给你送烟花和悄悄话</small></div>
+        <button id="me-privacy-sw" class="v54-switch" type="button" role="switch" aria-checked="true" aria-label="陌生人也能给我送祝福"><i></i></button>
+      </div>
+      <div class="v54-tabs" role="tablist" aria-label="好友与消息分类">
+        <button id="me-tab-friends" class="v54-tab is-on" type="button" role="tab" aria-selected="true">好友</button>
+        <button id="me-tab-reqs" class="v54-tab" type="button" role="tab" aria-selected="false">申请<span id="me-req-n" class="v54-mini-n" hidden></span></button>
+        <button id="me-tab-inbox" class="v54-tab" type="button" role="tab" aria-selected="false">消息<span id="me-msg-n" class="v54-mini-n" hidden></span></button>
+      </div>
+      <div class="v54-add-row">
+        <input id="me-add-input" class="v54-input" type="text" maxlength="80" placeholder="输入对方烟花号，或粘贴好友邀请链接" aria-label="输入好友烟花号或链接" autocomplete="off">
+        <button id="me-add-btn" class="v54-btn-primary" type="button">加好友</button>
+      </div>
+      <div id="me-cand-box" class="v54-cand-box" hidden>
+        <span id="me-cand-ava" class="v54-mini-ava">灯</span>
+        <div class="v54-cand-info"><b id="me-cand-txt">好友</b><small id="me-cand-sub">确认添加对方为好友？</small></div>
+        <button id="me-cand-add" class="v54-btn-primary sm" type="button">加为好友</button>
+        <button id="me-cand-x" class="v54-soft-btn sm" type="button" aria-label="取消添加">取消</button>
+      </div>
+      <div id="me-pane-friends" class="v54-pane"></div>
+      <div id="me-pane-reqs" class="v54-pane" hidden></div>
+      <div id="me-inbox-bar" class="v54-inbox-bar" hidden><button id="me-read-all" class="v54-chip-btn" type="button">全部标为已读</button></div>
+      <div id="me-pane-inbox" class="v54-pane" hidden></div>
+    </section>
+
+    <p class="v54-foot-note">聊天记录与心愿只按你需要保存在云端账号或本机，绝不公开展示私人悄悄话。</p>
+  </section>
+</div>
+
+<div id="me-logout-modal" class="modal v54-modal v54-logout-modal" hidden>
+  <section class="modal-panel v54-logout-panel" role="dialog" aria-modal="true" aria-labelledby="me-logout-title">
+    <div class="modal-head"><h2 id="me-logout-title">退出登入</h2><button id="me-logout-x" class="modal-close" type="button" aria-label="关闭退出确认">×</button></div>
+    <p class="v54-logout-text">退出前，请确认钥匙已经存好。退出后，这里的好友和登录状态会清掉，要用钥匙才能找回你的账号。</p>
+    <div class="v54-2btn-row">
+      <button id="me-logout-cancel" class="v54-soft-btn lg" type="button">取消</button>
+      <button id="me-logout-confirm" class="v54-btn-primary lg" type="button">确定</button>
+    </div>
+  </section>
+</div>
+
+<div id="v54-live-toast" class="v54-live-toast" hidden role="status">
+  <button id="v54-live-open" class="v54-live-main" type="button"><b id="v54-live-title"></b><span id="v54-live-text"></span></button>
+  <button id="v54-live-close" class="v54-live-x" type="button" aria-label="关闭互动提醒">×</button>
+</div>
+
+<div id="v54-cd-overlay" class="v54-cd-overlay" hidden aria-live="assertive">
+  <div id="v54-cd-num" class="v54-cd-num">10</div>
+  <div id="v54-cd-sub" class="v54-cd-sub">和朋友一起倒数迎新年</div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="v55-boot" role="status">喜跃 2027 · 点亮烟花中…</div>
+</body>
+</html>
