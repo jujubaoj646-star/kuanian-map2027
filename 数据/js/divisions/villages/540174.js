@@ -1,0 +1,1 @@
+window.__VILLAGES__=window.__VILLAGES__||{};window.__VILLAGES__["540174"]=[["540174400498","达孜工业园区虚拟社区",91.33313,29.66739]];

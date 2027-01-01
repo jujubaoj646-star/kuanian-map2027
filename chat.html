@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#120d18">
+<meta name="description" content="喜遇 · 春节陌生人夜话。匿名匹配同频的人，随机话题破冰，边聊边玩双人小游戏。">
+<title>喜遇 · 春节夜话</title>
+<link rel="icon" href="./assets/brand/emblem-sm.webp">
+<link rel="stylesheet" href="./chat.css?v=31">
+</head>
+<body>
+
+<!-- 线性 SVG 图标库：全站零 emoji -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.4-4 2.6-5.5.1 1.8 1.2 2.6 2.4 3-.6-2.6-.5-5 0-7.5Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3Z"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol type="image/svg+xml" id="noop"></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-refresh" view>
+    </symbol>
+    <symbol id="i-rf" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L3.5 8M3.5 4v4h4M4 13a8 8 0 0 0 14.3 4.9l2.2-1.9M20.5 20v-4h-4"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="m11.5 11.5 8-8M16 7l2.5 2.5M13.5 9.5 16 12"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="5.5"/><path d="M8 10v4M6 12h4M15.5 11h.01M18 13h.01"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4l2.2-2.2M13.8 9.2 15 7h6M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-8.8-9.3C2.2 7.4 4.4 4.5 7.5 4.5c1.9 0 3.4 1.1 4.5 2.6 1.1-1.5 2.6-2.6 4.5-2.6 3.1 0 5.3 2.9 4.3 6.2C19.5 15.4 12 20 12 20Z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.8 3.2 8 7.5 9.5 4.3-1.5 7.5-4.7 7.5-9.5V6L12 3Z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3.5 6.2v13.4L9 17.3l6 2.5 5.5-2.2V4.2L15 6.5 9 4Z"/><path d="M9 4v13.3M15 6.5v13.3"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 0"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-chk" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </defs>
+</svg>
+
+<!-- 氛围背景（纯 CSS 弥散柔光与星点，无 emoji 无大红装饰） -->
+<div class="amb-bg" aria-hidden="true">
+  <i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i>
+  <div class="fine-stars"></div>
+</div>
+
+<!-- 顶部导航（极窄、干净） -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="./" title="回到烟花地图">
+    <span class="brand-mark"><svg class="ic"><use href="#i-flame"/></svg></span>
+    <span class="brand-txt">喜遇</span>
+    <span class="brand-sep"></span>
+    <span class="brand-sub">春节夜话</span>
+  </a>
+  <div class="top-actions">
+    <div class="online-chip" title="当前近 5 分钟活跃人数"><i class="live-dot"></i><span id="online-num">--</span></div>
+    <button type="button" class="top-ghost-btn" id="btn-open-key" title="我的钥匙（与地图同一把）"><svg class="ic"><use href="#i-key"/></svg><span>我的钥匙</span></button>
+    <a class="top-ghost-btn link-map" href="./" title="回到烟花地图"><svg class="ic"><use href="#i-map"/></svg><span>看地图</span></a>
+  </div>
+</header>
+
+<main class="main-stage">
+
+  <!-- ========== 1. 匹配前置页（保留主人认可的 我是/想找/想聊） ========== -->
+  <section id="view-home" class="view active">
+    <div class="home-wrap">
+      <div class="intro-col">
+        <div class="season-tag"><i class="dot-rose"></i>距离除夕 <b id="days-to-cny">35</b> 天 · 新年夜话季已开启</div>
+        <h1 class="intro-title">春节人多，<br/>不如找个<span class="accent-txt">懂你的人</span>聊聊。</h1>
+        <p class="intro-sub">匿名匹配、不用加好友就能开聊。冷场了有话题签，想破冰就玩一局小游戏。留在这个夜晚，认识一个素未谋面的人。</p>
+        <div class="mini-stats-row">
+          <div class="mini-stat"><b>1 对 1</b><span>陌生人私聊</span></div>
+          <div class="mini-stat"><b>随机</b><span>破冰话题签</span></div>
+          <div class="mini-stat"><b>6 款</b><span>双人小游戏</span></div>
+        </div>
+      </div>
+
+      <div class="match-box glass">
+        <div class="mb-head">
+          <div>
+            <div class="mb-eyebrow">MATCH</div>
+            <h2 class="mb-title">今晚想和谁聊？</h2>
+          </div>
+          <button type="button" id="btn-edit-pref" class="link-btn" title="展开更多偏好">更多偏好</button>
+        </div>
+
+        <!-- 账号身份行（与地图共用 kn_key 账号） -->
+        <div class="me-identity">
+          <span class="me-ava" id="me-ava">夜</span>
+          <div class="me-meta">
+            <div class="me-name-line"><b id="me-nick">正在同步身份…</b><span class="same-tag" id="same-tag">与地图同号</span></div>
+            <small id="me-sub">正在连接你的地图账号</small>
+          </div>
+          <button type="button" class="tiny-btn" id="btn-rename">改名</button>
+        </div>
+
+        <div class="field-block">
+          <div class="field-label"><span>我是</span><small>对方匹配时看到的性别</small></div>
+          <div class="seg-3" id="grp-gender">
+            <button type="button" data-v="male" class="sel">男生</button>
+            <button type="button" data-v="female">女生</button>
+            <button type="button" data-v="secret">保密</button>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <div class="field-label"><span>想找</span><small>全免费，无付费墙</small></div>
+          <div class="seg-3" id="grp-seek">
+            <button type="button" data-v="any" class="sel">都可以</button>
+            <button type="button" data-v="male">找男生</button>
+            <button type="button" data-v="female">找女生</button>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <div class="field-label"><span>想聊什么</span><small>可多选，选「随缘」配得更快</small></div>
+          <div class="topic-chips" id="grp-topics">
+            <button type="button" data-t="any" class="sel">随缘</button>
+            <button type="button" data-t="flirty">暧昧心动</button>
+            <button type="button" data-t="spring">春节年味</button>
+            <button type="button" data-t="daily">日常闲聊</button>
+            <button type="button" data-t="deep">走心树洞</button>
+            <button type="button" data-t="game">先玩一局</button>
+          </div>
+        </div>
+
+        <!-- 折叠高级偏好（昵称、严选、匿名） -->
+        <div class="pref-more" id="pref-more" hidden>
+          <label class="pref-input-row">
+            <span>化名</span>
+            <input type="text" id="inp-nick" maxlength="10" placeholder="起个名字" autocomplete="off">
+            <button type="button" id="btn-rand-nick" class="icon-btn" title="随机昵称"><svg class="ic"><use href="#i-refresh"/></svg></button>
+          </label>
+          <label class="switch-row" for="chk-strict">
+            <span>只匹配同话题的人（可能等更久）</span>
+            <input type="checkbox" id="chk-strict">
+          </label>
+          <label class="switch-row" for="chk-ai">
+            <span>排队没人时先和 AI 搭子聊着</span>
+            <input type="checkbox" id="chk-ai" checked>
+          </label>
+        </div>
+
+        <button type="button" id="btn-start" class="btn-primary-lg">
+          <span>开始匹配</span>
+          <svg class="ic"><use href="#i-arrow-r"/></svg>
+        </button>
+
+        <div class="mb-foot">
+          <span class="safe-tip"><svg class="ic"><use href="#i-shield"/></svg>私聊不留痕 · 别轻易转账</span>
+          <div class="foot-links">
+            <button type="button" class="link-btn" id="btn-direct-hall">大厅群聊</button>
+            <span class="sep-dot">·</span>
+            <button type="button" class="link-btn rose" id="btn-direct-ai">先和 AI 搭子体验</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 2. 匹配等待态（按钮原地可取消、大厅入口一键进、AI 体验入口） ========== -->
+  <section id="view-waiting" class="view">
+    <div class="wait-card glass">
+      <div class="pulse-orb" aria-hidden="true"><span></span><span></span><i></i></div>
+      <h2 class="wait-title" id="wait-title">正在为你寻找同频的人…</h2>
+      <p class="wait-sub">已等待 <b id="wait-sec">0</b> 秒 · <span id="wait-live-tip">真人优先撮合中</span></p>
+      <div class="wait-chips" id="wait-chips"></div>
+
+      <!-- 8 秒后浮现的即时选择 -->
+      <div class="wait-alt" id="wait-alt">
+        <p class="wa-hint" id="wa-hint">想马上开聊？不用干等</p>
+        <div class="wa-btns">
+          <button type="button" class="btn-soft" id="btn-wait-hall"><svg class="ic"><use href="#i-chat"/></svg>进大厅和大家一起聊</button>
+          <button type="button" class="btn-soft" id="btn-wait-ai"><svg class="ic"><use href="#i-spark"/></svg>先和 AI 搭子聊（标明非真人）</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-outline-lg" id="btn-cancel-match">取消匹配</button>
+    </div>
+  </section>
+
+  <!-- ========== 3. 聊天室（1对1 真人 / AI 搭子 / 夜话大厅） ========== -->
+  <section id="view-room" class="view">
+    <div class="room-frame">
+      <!-- 顶栏 -->
+      <header class="room-top">
+        <button type="button" class="round-btn" id="btn-room-back" title="离开房间" aria-label="离开房间"><svg class="ic"><use href="#i-back"/></svg></button>
+        <div class="peer-head">
+          <div class="peer-title-line"><b id="peer-name">对方</b><span class="peer-tag" id="peer-tag">真人</span></div>
+          <div class="peer-sub" id="peer-sub">正在连接…</div>
+        </div>
+        <div class="room-top-right">
+          <button type="button" class="next-btn" id="btn-switch-next">换人</button>
+        </div>
+      </header>
+
+      <!-- 氛围 / 话题条（可一键换话题） -->
+      <div class="vibe-strip">
+        <div class="vibe-topic" id="vibe-topic-box">
+          <span class="vt-label">此刻话题</span>
+          <span class="vt-text" id="vibe-topic-text">点击右侧「抽话题」，给彼此找个开头</span>
+        </div>
+        <div class="vibe-actions">
+          <button type="button" class="pill-btn accent" id="btn-draw-topic"><svg class="ic"><use href="#i-spark"/></svg>抽话题</button>
+          <button type="button" class="pill-btn" id="btn-open-games"><svg class="ic"><use href="#i-game"/></svg>小游戏</button>
+        </div>
+      </div>
+
+      <!-- 内置小游戏抽屉面板（展开在消息流上方，不占弹窗层级） -->
+      <div id="inline-game" class="inline-game" hidden></div>
+
+      <!-- 消息流 -->
+      <div id="msg-stream" class="msg-stream"></div>
+      <div id="typing-line" class="typing-line"></div>
+
+      <!-- 邀请横幅（内嵌悬浮） -->
+      <div id="game-invite-bar" class="invite-bar" hidden>
+        <span id="invite-text">对方想和你玩井字棋</span>
+        <div class="ib-btns">
+          <button type="button" class="tiny-btn" id="btn-inv-no">婉拒</button>
+          <button type="button" class="tiny-btn rose" id="btn-inv-ok">一起玩</button>
+        </div>
+      </div>
+
+      <!-- 输入区 -->
+      <div class="composer">
+        <div class="quick-tools">
+          <button type="button" class="qt-btn" id="tool-ice">破冰一句话</button>
+          <button type="button" class="qt-btn" id="tool-truth">真心话</button>
+          <button type="button" class="qt-btn" id="tool-wyr">二选一</button>
+          <button type="button" class="qt-btn" id="tool-fire">放个烟花</button>
+          <button type="button" class="qt-btn right" id="tool-key-view">我的钥匙</button>
+        </div>
+        <form id="chat-form" class="input-row" autocomplete="off">
+          <input type="text" id="chat-input" maxlength="200" placeholder="说点什么，哪怕只是「今晚好冷」…" autocomplete="off">
+          <button type="submit" class="send-btn" id="btn-send" aria-label="发送" disabled><svg class="ic"><use href="#i-send"/></svg></button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 游戏选择弹层 -->
+<div class="modal-mask" id="modal-games" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="mg-title">
+    <div class="mp-title-row"><div><h3 id="mg-title">和对方玩一局</h3><small>边玩边聊，陌生感很快就没了</small></div><button type="button" class="round-btn" id="btn-close-games" aria-label="关闭"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div class="games-grid" id="games-grid"></div>
+  </div>
+</div>
+
+<!-- 钥匙 / 账号弹层 -->
+<div class="modal-mask" id="modal-key" hidden>
+  <div class="modal-panel key-panel" role="dialog" aria-modal="true" aria-labelledby="km-title">
+    <div class="mp-title-row"><div><h3 id="km-title">你的专属钥匙</h3><small>这把钥匙同时是地图账号和聊天账号</small></div><button type="button" class="round-btn" id="btn-close-key" aria-label="关闭"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div class="key-show-box"><code id="key-code-text">----</code><button type="button" class="tiny-btn rose" id="btn-copy-key">复制</button></div>
+    <p class="key-help">把这把钥匙存在手机备忘录里。在地图右上角「我的」或本弹窗下方输入它，就能找回同一个昵称和账号。</p>
+    <div class="key-switch-row">
+      <input type="text" id="key-switch-inp" placeholder="粘贴 20 位钥匙（XXXX-XXXX-…）" autocomplete="off">
+      <button type="button" class="btn-soft rose" id="btn-do-switch-key">登入</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast：永远不用 hidden 属性，只用 class，保证绝不隐身 -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="./chat.js?v=31"></script>
+</body>
+</html>

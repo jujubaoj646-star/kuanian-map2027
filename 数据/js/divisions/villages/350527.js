@@ -1,0 +1,1 @@
+window.__VILLAGES__=window.__VILLAGES__||{};window.__VILLAGES__["350527"]=[["350527000000","金门县"]];
